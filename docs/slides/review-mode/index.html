@@ -395,12 +395,14 @@
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">When something is wrong</p><h2>Reviewer troubleshooting</h2>
         <table class="compact"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>Problem</th><th>What to check</th></tr></thead><tbody>
+          <tr><td><b>The downloaded package will not open</b></td><td>Windows: Properties › Unblock. macOS: remove the quarantine attribute (see the release notes). Linux AppImage: make it executable.</td></tr>
+          <tr><td><b>Setup Wizard reports an authentication failure</b></td><td>The token entry exists, its secret is in the keyring, and the account can access the event.</td></tr>
           <tr><td><b>Reading Mode</b></td><td>Follow the notice: Add API token, Update API token, Check again or Edit data source. Check your reviewer role, and that the source’s event matches the file.</td></tr>
           <tr><td><b>No assigned abstracts</b></td><td>Correct account, active event and track assignments. Clear track and To do filters.</td></tr>
           <tr><td><b>Save unavailable</b></td><td>Loading progress, required choices, token write scope, vote cap, whether the abstract is still open, and (for Update) whether anything changed.</td></tr>
           <tr><td><b>.idfa file refused</b></td><td>The file was changed after export and fails its checksum. Ask the manager for a fresh copy.</td></tr>
           <tr><td><b>Network error on save</b></td><td>Restore connectivity, reopen the current review and inspect it before retrying.</td></tr>
-        </tbody></table><p class="small">Report the event, abstract number and exact message to your manager. Keep the token secret. If the installer will not open, follow the platform’s release notes.</p>
+        </tbody></table><p class="small">Report the event, abstract number and exact message to your manager. Keep the token secret.</p>
       </div><footer class="footer"><span>IDF · Review Mode · v3.1.0 · <a href="../../">Documentation</a> / <a href="manager/">Abstract manager guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>21</span></footer>
       <aside class="notes">Sources: backend/appmode/mode.go; AbstractReviewForm.svelte; ReviewWorkspace.svelte; backend/abstractsfile/abstractsfile.go. Only abstracts still in the Submitted state can be reviewed; accepted, rejected, merged, duplicate or withdrawn abstracts cannot. A changed packed file fails checksum validation. Plain JSON still opens, but its vote-cap policy is ignored and the default applies.</aside>
     </div></div></div>

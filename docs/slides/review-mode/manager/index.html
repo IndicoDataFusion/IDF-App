@@ -122,7 +122,7 @@
 </head>
 <body>
 <main aria-label="IDF v3.1.0 review-mode presentation">
-  <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 12">
+  <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide dark cover">
       <div class="content">
         <p class="eyebrow">IndicoDataFusion · User Guide · v3.1.0</p>
@@ -133,7 +133,7 @@
       <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, DataExport.svelte, backend/services/abstract_srv.go and VoteCapAudit.svelte. Visual reference: docs/slides/cvent-sync/index.html. All workflows describe v3.1.0. Screenshots show the native IDF v3.1.0 UI, using JFIC for manager access. The reviewer steps are in ../index.html. See ../screenshots/README.md for capture provenance.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 12">
+  <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide dark section">
       <div class="content"><p class="eyebrow">For the abstract manager · Admin permission</p><h2>Preparing the reviewer distribution</h2>
         <p class="lead">Use a live Indico source to export the abstract dataset.<br>Choose the redaction and review policy before sharing the file.</p>
@@ -146,7 +146,7 @@
       <aside class="notes">Sources: backend/services/abstract_srv.go; frontend/src/components/DataExport.svelte; SetupWizard.svelte. Requires actual abstract-management permission in Indico. The manager’s token or configuration backup is not the reviewer distribution.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 12">
+  <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Live connection</p><h2>A live source with abstract-management access</h2>
         <div class="columns">
@@ -157,7 +157,7 @@
       <aside class="notes">Sources: SetupWizard.svelte; frontend/src/utils/setupWizard.js; backend/appmode/mode.go; backend/services/abstract_srv.go. Registration access is unrelated to abstract management. Exporting does not assign reviewer roles or tracks.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="4" data-screenshot-slide="07-manager-source-settings_p.jpg" aria-roledescription="slide" aria-label="Slide 4 of 12">
+  <section class="deck-slide" id="4" data-screenshot-slide="07-manager-source-settings_p.jpg" aria-roledescription="slide" aria-label="Slide 4 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Manager · JFIC live source</p><h2>The manager uses Live Indico API</h2>
         <div class="screenshot-layout">
@@ -171,7 +171,7 @@
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="5" aria-roledescription="slide" aria-label="Slide 5 of 12">
+  <section class="deck-slide" id="5" aria-roledescription="slide" aria-label="Slide 5 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Settings › Import / Export</p><h2>Fields to redact in Export Abstracts Data</h2>
         <p><b>A checked box removes the field.</b> The <b>Default</b> button resets this export section’s redaction choices.</p>
@@ -184,7 +184,7 @@
       <aside class="notes">Sources: DataExport.svelte ABSTRACT_REDACTION_FIELDS; backend/redaction/redaction.go DefaultConfig and rawFieldsToRedact. Default checks every abstract redaction field except Custom fields. The backend deletes the flagged keys, not arbitrary identifying text or all author/contact fields. Redaction settings save immediately. Reading Mode is not an exhaustive check of every stored hidden field.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="6" aria-roledescription="slide" aria-label="Slide 6 of 12">
+  <section class="deck-slide" id="6" aria-roledescription="slide" aria-label="Slide 6 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Export review policy</p><h2>The cap and additional proposals</h2>
         <div class="columns">
@@ -195,7 +195,7 @@
       <aside class="notes">Sources: DataExport.svelte; backend/services/abstract_srv.go; backend/data/review_policy.go; backend/data/review_actions.go. Additional proposals default to false and persist per source after export. Restrictions are enforced when saving reviews. The cap is an IDF policy, not a permission change in Indico.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="7" data-screenshot-slide="08-manager-export-settings_p.jpg" aria-roledescription="slide" aria-label="Slide 7 of 12">
+  <section class="deck-slide" id="7" data-screenshot-slide="08-manager-export-settings_p.jpg" aria-roledescription="slide" aria-label="Slide 7 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Manager · Export settings</p><h2>Redaction, proposals and the priority cap</h2>
         <div class="screenshot-layout">
@@ -209,7 +209,7 @@
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="8" aria-roledescription="slide" aria-label="Slide 8 of 12">
+  <section class="deck-slide" id="8" aria-roledescription="slide" aria-label="Slide 8 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Export and check</p><h2>The .idfa file for distribution</h2>
         <div class="columns">
@@ -220,7 +220,7 @@
       <aside class="notes">Sources: backend/services/abstract_srv.go ExportAbstracts/exportAbstractsToFile; backend/data/data.go FetchAbstractsRaw; backend/abstractsfile/abstractsfile.go. The export performs a direct uncached abstract fetch. It does not use table selections/search filters. New file sources derive provenance; existing sources reject event mismatches. The checksum detects changes, not confidentiality. Test intended reviews only; do not submit fake reviews to a live event.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="9" data-screenshot-slide="09-export-idfa-save-dialog.jpg" aria-roledescription="slide" aria-label="Slide 9 of 12">
+  <section class="deck-slide" id="9" data-screenshot-slide="09-export-idfa-save-dialog.jpg" aria-roledescription="slide" aria-label="Slide 9 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Manager · Save the reviewer file</p><h2>The export filename ends in .idfa</h2>
         <div class="screenshot-layout">
@@ -234,7 +234,7 @@
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="10" aria-roledescription="slide" aria-label="Slide 10 of 12">
+  <section class="deck-slide" id="10" aria-roledescription="slide" aria-label="Slide 10 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Distribution message</p><h2>A handoff reviewers can act on</h2>
         <div class="email">
@@ -248,7 +248,7 @@
       <aside class="notes">Suggested communication template, not an actual sent message. Every bracketed value is shown or set in IDF v3.1.0: the filename from exportFileName (backend/services/file_dialogs.go), the file line from describeSource (frontend/src/utils/abstractsFileCheck.js) via AbstractsFileStatus.svelte, and the cap (1–1000, default 10) and the three proposal switches from DataExport.svelte. IDF does not hold the following, so add them from your own event process if needed: review deadline, assessment guidance or rubric, each reviewer's track assignments (IDF reads them from Indico per reviewer), and a support contact. A .idfc configuration backup is a different file and may include selected token secrets. Each reviewer supplies their own token.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="11" data-screenshot-slide="10-manager-vote-cap-audit_p.jpg" aria-roledescription="slide" aria-label="Slide 11 of 12">
+  <section class="deck-slide" id="11" data-screenshot-slide="10-manager-vote-cap-audit_p.jpg" aria-roledescription="slide" aria-label="Slide 11 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Manager · Vote-cap audit</p><h2>The manager can audit votes across reviewers</h2>
         <div class="screenshot-layout">
@@ -262,7 +262,7 @@
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="12" aria-roledescription="slide" aria-label="Slide 12 of 12">
+  <section class="deck-slide" id="12" aria-roledescription="slide" aria-label="Slide 12 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Follow-up</p><h2>Updated files and review progress</h2>
         <table class="compact"><colgroup><col style="width:31%"><col></colgroup><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
@@ -271,14 +271,25 @@
           <tr><td><b>Auditing priority votes</b></td><td>In Live API mode: Abstracts › Charts › Reviews › Vote Cap. It uses the source’s last export cap (default 10 if never exported) and includes votes cast outside IDF.</td></tr>
           <tr><td><b>Reviewers report missing access</b></td><td>Confirm Indico track assignments, account, token scopes and matching event. Recheck access after role changes.</td></tr>
         </tbody></table><p class="callout">The abstract file stays a snapshot. Refreshing personal reviews does not replace the abstract text. Saved reviews already reside in Indico.</p>
-      </div><footer class="footer"><span>IDF · Abstract manager · v3.1.0 · <a href="../../../">Documentation</a> / <a href="../">Reviewer guide</a> / <a href="../../cvent-sync/">Registration &amp; Cvent slides</a></span><span>12</span></footer>
+      </div><footer class="footer"><span>IDF · Abstract manager</span><span>12</span></footer>
       <aside class="notes">Sources: CHANGELOG.md 3.1.0; backend/data/review_policy.go; backend/services/abstract_srv.go; DataSourceEditor.svelte. Verified against ../IDF tag 3.1.0 (f9c4ec7). Keep one current distribution/policy so the manager’s last-export cap matches reviewers’ instructions.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="13" aria-roledescription="slide" aria-label="Slide 13 of 13">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">When something is wrong</p><h2>Manager troubleshooting</h2>
+        <table class="compact"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>Problem</th><th>What to check</th></tr></thead><tbody>
+          <tr><td><b>The downloaded package will not open</b></td><td>Windows: Properties › Unblock. macOS: remove the quarantine attribute (see the release notes). Linux AppImage: make it executable.</td></tr>
+          <tr><td><b>Setup Wizard reports an authentication failure</b></td><td>The token entry exists, its secret is in the keyring, and the account can access the event.</td></tr>
+        </tbody></table>
+      </div><footer class="footer"><span>IDF · Abstract manager · v3.1.0 · <a href="../../../">Documentation</a> / <a href="../">Reviewer guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>13</span></footer>
+      <aside class="notes">Carried over from the Registration &amp; Cvent deck’s troubleshooting slide. Its Cvent rows (Cvent columns/matching, Ref # question) and its registrations row stay in that deck. Sources: README.md; the IDF release notes.</aside>
     </div></div></div>
   </section>
 </main>
 <nav class="deck-toolbar" aria-label="Slide navigation" data-on>
   <button type="button" id="previous" aria-label="Previous slide">‹ Previous</button>
-  <span class="pager" aria-live="polite" aria-atomic="true">1 / 12</span>
+  <span class="pager" aria-live="polite" aria-atomic="true">1 / 13</span>
   <button type="button" id="next" aria-label="Next slide">Next ›</button>
   <button type="button" id="fullscreen" aria-label="Toggle full screen" title="Full screen (F)">Full screen</button>
   <button type="button" id="print" title="Print all slides or save as PDF">Print</button>
