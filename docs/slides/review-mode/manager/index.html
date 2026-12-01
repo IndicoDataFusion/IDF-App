@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IDF v3.1.0 guide for abstract managers: exporting, checking and distributing the reviewer .idfa file and auditing priority votes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>IDF Review Mode — Abstract Manager Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    /* Same 1920 × 1080 canvas, palette and type as ../../cvent-sync/. */
+    :root { --paper: #f6f5f1; --navy: #14213d; --ink: #4a5568; --blue: #2b5fa8; --orange: #b4501f; --line: #d8d4c8; --deck-s: .5; }
+    * { box-sizing: border-box; }
+    html { margin: 0; background: #000; color-scheme: dark; scroll-snap-type: y mandatory; scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    body { margin: 0; }
+    main { color-scheme: light; }
+    .deck-slide { height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+    .deck-fit { flex: none; width: calc(1920px * var(--deck-s)); height: calc(1080px * var(--deck-s)); overflow: hidden; }
+    .deck-scaler { width: 1920px; height: 1080px; transform: scale(var(--deck-s)); transform-origin: 0 0; }
+    .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font: 30px/1.4 "IBM Plex Sans", Arial, system-ui, sans-serif; }
+    .content { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 38px; padding: 112px 128px 152px; }
+    .eyebrow { color: var(--orange); font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+    h1, h2, h3, p, ul, ol, pre { margin: 0; }
+    h1 { max-width: 1500px; color: var(--navy); font-size: 96px; font-weight: 700; line-height: 1.1; }
+    h2 { color: var(--navy); font-size: 64px; font-weight: 700; line-height: 1.15; }
+    h3 { color: var(--navy); font-size: 36px; font-weight: 700; line-height: 1.2; }
+    .lead { max-width: 1500px; font-size: 36px; line-height: 1.35; }
+    .body { display: flex; flex-direction: column; gap: 24px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .columns.three { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .panel { display: flex; flex-direction: column; gap: 20px; padding: 36px; border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+    .panel .step { color: var(--blue); font-size: 24px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .panel p { font-size: 29px; }
+    .callout { padding: 26px 32px; background: #e9edf3; border-left: 6px solid var(--blue); border-radius: 0 12px 12px 0; font-size: 29px; }
+    .callout.warm { background: #f6e8d8; border-color: var(--orange); }
+    .small { font-size: 27px; }
+    .spaced { display: flex; flex-direction: column; gap: 26px; }
+    ul, ol { padding-left: 38px; }
+    li + li { margin-top: 16px; }
+    li::marker { color: var(--blue); font-weight: 600; }
+    a { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
+    a:focus-visible, button:focus-visible { outline: 4px solid #f2a65a; outline-offset: 5px; }
+    code, kbd, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    code { font-size: .9em; }
+    kbd { font-size: .9em; font-weight: 500; white-space: nowrap; }
+    table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 29px; line-height: 1.35; }
+    th, td { padding: 19px 24px; border: 2px solid var(--line); vertical-align: top; text-align: left; overflow-wrap: break-word; }
+    th { background: #e9e7df; color: var(--navy); font-weight: 600; }
+    td { background: #fff; }
+    td:first-child { color: var(--navy); }
+    table.compact { font-size: 27px; }
+    table.compact th, table.compact td { padding: 15px 22px; }
+    .routine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .routine .panel { padding: 30px; }
+    .routine h3 { font-size: 32px; }
+    .routine p { font-size: 28px; }
+    .panel .number { color: var(--blue); font-size: 76px; font-weight: 700; line-height: 1.1; }
+    .footer { position: absolute; left: 128px; right: 128px; bottom: 56px; display: flex; justify-content: space-between; gap: 40px; color: #6a7179; font-size: 24px; line-height: 1.4; }
+    .footer span:last-child { flex: none; min-width: 70px; text-align: right; }
+    .dark { background: var(--navy); color: #dce3ef; }
+    .dark h1, .dark h2 { color: #f4f2ec; }
+    .dark .eyebrow, .dark h3 { color: #f2a65a; }
+    .dark .panel { background: #22335a; border-color: #22335a; }
+    .dark .footer { color: #9aa6bd; }
+    .dark a { color: #f2a65a; }
+    .cover .content { justify-content: center; gap: 40px; padding-top: 128px; padding-bottom: 160px; }
+    .cover .eyebrow { font-size: 30px; letter-spacing: 4px; }
+    .cover .lead { color: #c9d2e3; font-size: 40px; }
+    .section .content { justify-content: center; }
+    .section h2 { max-width: 1450px; font-size: 86px; }
+    .email { padding: 32px 40px; background: #fff; border: 2px solid var(--line); border-radius: 16px; font-size: 29px; line-height: 1.45; }
+    .email p + p { margin-top: 20px; }
+    .notes { display: none; }
+    .screenshot-content { gap: 28px; }
+    .screenshot-layout { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 48px; flex: 1; min-height: 0; align-items: center; }
+    .screenshot-copy { display: flex; flex-direction: column; gap: 28px; }
+    .screenshot-copy p { font-size: 30px; }
+    .screenshot-copy .small { font-size: 26px; }
+    .screenshot-figure { margin: 0; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+    .shot-link { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; border-radius: 12px; }
+    .shot-link img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: zoom-in; border-radius: 10px; }
+    .shot-link:hover { outline: 4px solid rgba(43,95,168,.45); outline-offset: 4px; }
+    figcaption { color: #6a7179; font-size: 23px; line-height: 1.35; }
+    .lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #fff; color: var(--navy); }
+    .lightbox[open] { display: flex; flex-direction: column; }
+    .lightbox::backdrop { background: rgba(255,255,255,.98); }
+    .lightbox-bar { display: flex; flex: none; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--paper); font: 16px/1.4 "IBM Plex Sans", Arial, system-ui, sans-serif; }
+    .lightbox-caption { flex: 1; min-width: 0; }
+    .lightbox-hint { opacity: .7; white-space: nowrap; }
+    .lightbox button { flex: none; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; font: inherit; cursor: pointer; }
+    .lightbox button:hover { background: #e9e7df; }
+    .lightbox-stage { display: flex; flex: 1; min-height: 0; overflow: auto; }
+    .lightbox-stage img { display: block; margin: auto; max-width: calc(100% - 40px); max-height: calc(100% - 24px); object-fit: contain; cursor: zoom-out; }
+    @media (max-width: 700px) { .lightbox-hint { display: none; } .lightbox-bar { gap: 8px; padding: 10px; font-size: 14px; } }
+    .deck-toolbar { position: fixed; z-index: 10; bottom: 6px; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 10px; padding: 3px 10px; color: #fff; background: rgba(0,0,0,.85); border: 1px solid #535353; border-radius: 999px; font: 12px/1 system-ui, sans-serif; opacity: 0; transition: opacity .2s; }
+    .deck-js .deck-toolbar { display: flex; }
+    .deck-toolbar[data-on], .deck-toolbar:hover, .deck-toolbar:focus-within { opacity: 1; }
+    .deck-toolbar button { color: inherit; border: 0; padding: 2px 8px; background: none; font: inherit; cursor: pointer; border-radius: 4px; }
+    .deck-toolbar button:disabled { opacity: .35; cursor: default; }
+    .deck-toolbar .pager { min-width: 60px; text-align: center; font-variant-numeric: tabular-nums; }
+    .deck-stage { overflow: hidden; }
+    .deck-stage main { position: fixed; inset: 0; }
+    .deck-stage .deck-slide { position: absolute; inset: 0; height: auto; z-index: 1; }
+    .deck-stage .deck-slide[data-off] { opacity: 0; pointer-events: none; z-index: 0; }
+    .deck-stage .deck-slide:not([data-off]) .slide { animation: arrive .2s ease-out; }
+    @keyframes arrive { from { opacity: .35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    @media (max-aspect-ratio: 1/1) { html { scroll-snap-type: y proximity; } .deck-slide { height: auto; padding: 6px 0; scroll-snap-stop: normal; } .deck-slide:first-child { padding-top: 0; } }
+    @page { size: 1920px 1080px; margin: 0; }
+    @media print {
+      html, body { background: none; overflow: visible !important; height: auto; color-scheme: light; }
+      main, .deck-stage main { position: static; }
+      .deck-slide, .deck-stage .deck-slide { display: block; position: static; height: auto; padding: 0; opacity: 1 !important; break-after: page; break-inside: avoid; }
+      .deck-slide:last-child { break-after: auto; }
+      .deck-fit { width: 1920px; height: 1080px; }
+      .deck-scaler { transform: none; }
+      .slide { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck-toolbar, .lightbox { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main aria-label="IDF v3.1.0 review-mode presentation">
+  <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide dark cover">
+      <div class="content">
+        <p class="eyebrow">IndicoDataFusion · User Guide · v3.1.0</p>
+        <h1>Preparing abstracts<br>for review</h1>
+        <p class="lead">Exporting and distributing the reviewer file<br>Auditing priority votes during review</p>
+      </div>
+      <footer class="footer"><span>For event staff with abstract-management permission · Reviewers: see the <a href="../">reviewer guide</a></span><span>1</span></footer>
+      <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, DataExport.svelte, backend/services/abstract_srv.go and VoteCapAudit.svelte. Visual reference: docs/slides/cvent-sync/index.html. All workflows describe v3.1.0. Screenshots show the native IDF v3.1.0 UI, using JFIC for manager access. The reviewer steps are in ../index.html. See ../screenshots/README.md for capture provenance.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide dark section">
+      <div class="content"><p class="eyebrow">For the abstract manager · Admin permission</p><h2>Preparing the reviewer distribution</h2>
+        <p class="lead">Use a live Indico source to export the abstract dataset.<br>Choose the redaction and review policy before sharing the file.</p>
+        <div class="columns three">
+          <article class="panel"><h3>1 · Connect</h3><p>Use your own token with the event’s abstract-management access.</p></article>
+          <article class="panel"><h3>2 · Export</h3><p>Set redaction, the priority cap and additional proposals.</p></article>
+          <article class="panel"><h3>3 · Distribute</h3><p>Check the file and give reviewers clear setup instructions.</p></article>
+        </div>
+      </div><footer class="footer"><span>IDF · Abstract manager · Reviewers each supply their own personal token</span><span>2</span></footer>
+      <aside class="notes">Sources: backend/services/abstract_srv.go; frontend/src/components/DataExport.svelte; SetupWizard.svelte. Requires actual abstract-management permission in Indico. The manager’s token or configuration backup is not the reviewer distribution.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Manager · Live connection</p><h2>A live source with abstract-management access</h2>
+        <div class="columns">
+          <article class="panel"><h3>In IDF</h3><ol><li>Choose <b>Connect to an Indico event</b> in Get started.</li><li>Paste the event page address and your manager token.</li><li>Choose <b>Check connection</b>. Verify your account, event and abstract-management access.</li><li>Choose <b>Save &amp; open</b>. Keep <b>Abstracts source</b> on <b>Live Indico API</b>.</li></ol></article>
+          <article class="panel"><h3>In Indico and event guidance</h3><ul><li>Confirm reviewers and their track assignments.</li><li>Set the review deadline and assessment rubric.</li><li>Agree the combined First/Second vote cap and additional proposal policy.</li><li>Tell reviewers how to report conflicts or inaccessible work.</li></ul></article>
+        </div><p class="callout">A file-backed reviewer source cannot export abstracts. Broad token scopes do not create abstract-management permission on the event.</p>
+      </div><footer class="footer"><span>IDF · Abstract manager</span><span>3</span></footer>
+      <aside class="notes">Sources: SetupWizard.svelte; frontend/src/utils/setupWizard.js; backend/appmode/mode.go; backend/services/abstract_srv.go. Registration access is unrelated to abstract management. Exporting does not assign reviewer roles or tracks.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="4" data-screenshot-slide="07-manager-source-settings_p.jpg" aria-roledescription="slide" aria-label="Slide 4 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Manager · JFIC live source</p><h2>The manager uses Live Indico API</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p><b>JFIC</b> is the active manager source. It uses <b>Live Indico API</b> for event 37.</p><p>The manager’s token has abstract-management access on the event.</p><p>Keep this source’s abstracts-file route off when preparing an export.</p><p class="small">Reviewers use JFIC-Review with their own token. The two sources serve different roles.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="../screenshots/07-manager-source-settings_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC: the manager’s live API source and Indico connection"><img src="../screenshots/07-manager-source-settings_p.jpg" alt="JFIC: the manager’s live API source and Indico connection" decoding="async"></a>
+            <figcaption>JFIC: the manager’s live API source and Indico connection</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Abstract manager · Click the screenshot to enlarge it</span><span>4</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="5" aria-roledescription="slide" aria-label="Slide 5 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Manager · Settings › Import / Export</p><h2>Fields to redact in Export Abstracts Data</h2>
+        <p><b>A checked box removes the field.</b> The <b>Default</b> button resets this export section’s redaction choices.</p>
+        <table><colgroup><col style="width:31%"><col></colgroup><thead><tr><th>Default choice</th><th>Fields</th></tr></thead><tbody>
+          <tr><td><b>Checked: removed</b></td><td>Score, Judge, Judgment comment, Judgment date/time, Submitter, Reviews, Comments, Modified-by person, Files.</td></tr>
+          <tr><td><b>Unchecked: retained</b></td><td>Custom fields. Inspect these for sensitive information before distribution.</td></tr>
+          <tr><td><b>Still needs review</b></td><td>Author information and identifying content in titles or abstract text. Default redaction does not guarantee anonymous abstracts.</td></tr>
+        </tbody></table><p class="callout warm">Review Mode hides other reviewers’ reviews on screen. Redaction controls what the shared file actually contains. Confirm the export settings before sharing.</p>
+      </div><footer class="footer"><span>IDF · Abstract manager</span><span>5</span></footer>
+      <aside class="notes">Sources: DataExport.svelte ABSTRACT_REDACTION_FIELDS; backend/redaction/redaction.go DefaultConfig and rawFieldsToRedact. Default checks every abstract redaction field except Custom fields. The backend deletes the flagged keys, not arbitrary identifying text or all author/contact fields. Redaction settings save immediately. Reading Mode is not an exhaustive check of every stored hidden field.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="6" aria-roledescription="slide" aria-label="Slide 6 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Manager · Export review policy</p><h2>The cap and additional proposals</h2>
+        <div class="columns">
+          <article class="panel"><h3>Priority votes per track</h3><p>Set one combined First/Second cap for each reviewer on each track.</p><p>Enter a whole number from <b>1 to 1000</b>. The default is <b>10</b>.</p><p>The <code>.idfa</code> file carries the cap. The next export pre-fills this source’s last saved value.</p></article>
+          <article class="panel"><h3>Additional review proposals</h3><p>Enable each option independently:</p><ul><li><b>Change tracks</b></li><li><b>Mark as duplicate</b></li><li><b>Merge</b></li></ul><p>Indico must also offer the action and eligible targets to the reviewer.</p></article>
+        </div><p class="callout">Accept and Reject remain available under the export policy, subject to Indico permissions and abstract state. Re-export when the policy changes.</p>
+      </div><footer class="footer"><span>IDF · Abstract manager</span><span>6</span></footer>
+      <aside class="notes">Sources: DataExport.svelte; backend/services/abstract_srv.go; backend/data/review_policy.go; backend/data/review_actions.go. Additional proposals default to false and persist per source after export. Restrictions are enforced when saving reviews. The cap is an IDF policy, not a permission change in Indico.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="7" data-screenshot-slide="08-manager-export-settings_p.jpg" aria-roledescription="slide" aria-label="Slide 7 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Manager · Export settings</p><h2>Redaction, proposals and the priority cap</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>Open <b>Settings › Import / Export › Export Abstracts Data</b>. Checked redaction boxes remove those fields.</p><p>In this example, <b>Change tracks</b> and <b>Merge</b> are enabled. <b>Mark as duplicate</b> is off.</p><p><b>Priority votes per track</b> is <b>25</b> for this distribution. Choose <b>Export Abstracts</b> after checking the settings.</p><p class="small">The configuration-backup Export button above creates a different artifact (.idfc).</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="../screenshots/08-manager-export-settings_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC: actual abstract export controls in IDF v3.1.0"><img src="../screenshots/08-manager-export-settings_p.jpg" alt="JFIC: actual abstract export controls in IDF v3.1.0" decoding="async"></a>
+            <figcaption>JFIC: actual abstract export controls in IDF v3.1.0</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Abstract manager · Click the screenshot to enlarge it</span><span>7</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="8" aria-roledescription="slide" aria-label="Slide 8 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Manager · Export and check</p><h2>The .idfa file for distribution</h2>
+        <div class="columns">
+          <article class="panel"><p class="step">1 · Export</p><h3>Export Abstracts</h3><p>Choose <b>Export Abstracts</b> and save the suggested source-and-date filename.</p><p>IDF fetches <b>all abstracts</b> directly from Indico and applies the redaction and review policy.</p><p>The packed file includes source information and a checksum. A file changed after export is refused.</p></article>
+          <article class="panel"><p class="step">2 · Check</p><h3>Verify the reviewer route</h3><p>Open a separate source with the file. Confirm the server, event, export date and expected abstract count.</p><p>Inspect sample records and custom fields for identifying details. Recheck redaction settings.</p><p>Use an intended reviewer account to check the queue, cap and permitted proposals.</p></article>
+        </div><p class="callout warm">The export contains all abstracts, not a subset for each reviewer. IDF gets personal assignments separately from Indico. Confirm the file is appropriate for every recipient.</p>
+      </div><footer class="footer"><span>IDF · Abstract manager · Correct the settings and export again if needed</span><span>8</span></footer>
+      <aside class="notes">Sources: backend/services/abstract_srv.go ExportAbstracts/exportAbstractsToFile; backend/data/data.go FetchAbstractsRaw; backend/abstractsfile/abstractsfile.go. The export performs a direct uncached abstract fetch. It does not use table selections/search filters. New file sources derive provenance; existing sources reject event mismatches. The checksum detects changes, not confidentiality. Test intended reviews only; do not submit fake reviews to a live event.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="9" data-screenshot-slide="09-export-idfa-save-dialog.jpg" aria-roledescription="slide" aria-label="Slide 9 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Manager · Save the reviewer file</p><h2>The export filename ends in .idfa</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>IDF suggests a filename containing the source name and date.</p><p>Choose the destination folder and save the <b>.idfa</b> file for distribution.</p><p>Check the exported event, abstract count and intended reviewer access before sharing it.</p><p class="small">This screenshot shows the native macOS save dialog. Its appearance differs on Windows and Linux.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="../screenshots/09-export-idfa-save-dialog.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC: the suggested JFIC-abstracts-2026-11-30.idfa filename"><img src="../screenshots/09-export-idfa-save-dialog.jpg" alt="JFIC: the suggested JFIC-abstracts-2026-11-30.idfa filename" decoding="async"></a>
+            <figcaption>JFIC: the suggested JFIC-abstracts-2026-11-30.idfa filename</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Abstract manager · Click the screenshot to enlarge it</span><span>9</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="10" aria-roledescription="slide" aria-label="Slide 10 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Manager · Distribution message</p><h2>A handoff reviewers can act on</h2>
+        <div class="email">
+          <p>Install <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.0" target="_blank" rel="noopener">IDF v3.1.0</a> and save the attached <b>[source]-abstracts-[date].idfa</b> locally.</p>
+          <p>In Get started, choose <b>Open an abstracts file</b>, then add <b>your own Indico token</b> with the scopes in the <a href="../#4">reviewer guide</a>. Check your event and account, then Save &amp; open. Open the <b>Abstract</b> tab › <b>My Reviews</b>.</p>
+          <p>When the file opens, IDF should read: <b>[N] abstracts from event [ID] ([event title]) on [server], exported [date]</b>.</p>
+          <p><b>Priority votes per track:</b> [N], shared by First and Second, per reviewer per track<br><b>Additional review proposals:</b> Change tracks [on/off] · Mark as duplicate [on/off] · Merge [on/off]</p>
+          <p>Your tracks and queue load from Indico with your token. Submit reviews while online. Saved reviews go directly to Indico.</p>
+        </div><p class="small">Copy the bracketed values from IDF: the suggested export filename, the file line shown under <b>Abstracts file</b>, and the <b>Export Abstracts Data</b> settings. Keep your manager token and <b>.idfc</b> configuration backups private.</p>
+      </div><footer class="footer"><span>IDF · Abstract manager · Suggested message template</span><span>10</span></footer>
+      <aside class="notes">Suggested communication template, not an actual sent message. Every bracketed value is shown or set in IDF v3.1.0: the filename from exportFileName (backend/services/file_dialogs.go), the file line from describeSource (frontend/src/utils/abstractsFileCheck.js) via AbstractsFileStatus.svelte, and the cap (1–1000, default 10) and the three proposal switches from DataExport.svelte. IDF does not hold the following, so add them from your own event process if needed: review deadline, assessment guidance or rubric, each reviewer's track assignments (IDF reads them from Indico per reviewer), and a support contact. A .idfc configuration backup is a different file and may include selected token secrets. Each reviewer supplies their own token.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="11" data-screenshot-slide="10-manager-vote-cap-audit_p.jpg" aria-roledescription="slide" aria-label="Slide 11 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Manager · Vote-cap audit</p><h2>The manager can audit votes across reviewers</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>In the live source, open <b>Abstracts › Charts › Reviews › Vote Cap</b>.</p><p>The audit uses the cap from this source’s last export, or the default 10 if it has never exported. It also counts votes cast directly in Indico.</p><p>The example’s <b>Only over the cap</b> filter shows a reviewer–track pair at <b>29/25</b>. Follow up according to event policy.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="../screenshots/10-manager-vote-cap-audit_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC: the manager’s Vote Cap audit against the example cap of 25"><img src="../screenshots/10-manager-vote-cap-audit_p.jpg" alt="JFIC: the manager’s Vote Cap audit against the example cap of 25" decoding="async"></a>
+            <figcaption>JFIC: the manager’s Vote Cap audit against the example cap of 25</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Abstract manager · Click the screenshot to enlarge it</span><span>11</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="12" aria-roledescription="slide" aria-label="Slide 12 of 12">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Manager · Follow-up</p><h2>Updated files and review progress</h2>
+        <table class="compact"><colgroup><col style="width:31%"><col></colgroup><thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
+          <tr><td><b>Abstract content changes</b></td><td>Export a new file. Ask reviewers to change the Abstracts file on their existing event source and choose Apply.</td></tr>
+          <tr><td><b>Cap or proposals change</b></td><td>Re-export and communicate the current dated file. Old files still carry their previous policy.</td></tr>
+          <tr><td><b>Auditing priority votes</b></td><td>In Live API mode: Abstracts › Charts › Reviews › Vote Cap. It uses the source’s last export cap (default 10 if never exported) and includes votes cast outside IDF.</td></tr>
+          <tr><td><b>Reviewers report missing access</b></td><td>Confirm Indico track assignments, account, token scopes and matching event. Recheck access after role changes.</td></tr>
+        </tbody></table><p class="callout">The abstract file stays a snapshot. Refreshing personal reviews does not replace the abstract text. Saved reviews already reside in Indico.</p>
+      </div><footer class="footer"><span>IDF · Abstract manager · v3.1.0 · <a href="../../../">Documentation</a> / <a href="../">Reviewer guide</a> / <a href="../../cvent-sync/">Registration &amp; Cvent slides</a></span><span>12</span></footer>
+      <aside class="notes">Sources: CHANGELOG.md 3.1.0; backend/data/review_policy.go; backend/services/abstract_srv.go; DataSourceEditor.svelte. Verified against ../IDF tag 3.1.0 (f9c4ec7). Keep one current distribution/policy so the manager’s last-export cap matches reviewers’ instructions.</aside>
+    </div></div></div>
+  </section>
+</main>
+<nav class="deck-toolbar" aria-label="Slide navigation" data-on>
+  <button type="button" id="previous" aria-label="Previous slide">‹ Previous</button>
+  <span class="pager" aria-live="polite" aria-atomic="true">1 / 12</span>
+  <button type="button" id="next" aria-label="Next slide">Next ›</button>
+  <button type="button" id="fullscreen" aria-label="Toggle full screen" title="Full screen (F)">Full screen</button>
+  <button type="button" id="print" title="Print all slides or save as PDF">Print</button>
+</nav>
+<dialog class="lightbox" id="screenshot-viewer" aria-labelledby="screenshot-caption">
+  <header class="lightbox-bar">
+    <span class="lightbox-caption" id="screenshot-caption" aria-live="polite"></span>
+    <span class="lightbox-hint">Click image or Esc to close · ← → browse</span>
+    <button type="button" id="screenshot-previous" aria-label="Previous screenshot">‹</button>
+    <button type="button" id="screenshot-next" aria-label="Next screenshot">›</button>
+    <button type="button" id="screenshot-close" aria-label="Close screenshot viewer">Close ×</button>
+  </header>
+  <div class="lightbox-stage"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  root.classList.add('deck-js');
+  const slides = Array.from(document.querySelectorAll('.deck-slide'));
+  const toolbar = document.querySelector('.deck-toolbar');
+  const pager = toolbar.querySelector('.pager');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  const viewer = document.getElementById('screenshot-viewer');
+  const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+  let index = 0, hideTimer, wheelTimer, wheelTotal = 0, wheelLocked = false;
+  let touch = null, stage = false;
+  const hashIndex = () => {
+    const match = /^#(\d+)$/.exec(location.hash);
+    return match ? Math.min(slides.length - 1, Math.max(0, Number(match[1]) - 1)) : 0;
+  };
+  function showToolbar() {
+    toolbar.setAttribute('data-on', '');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => toolbar.removeAttribute('data-on'), 2200);
+  }
+  function sync() {
+    slides.forEach((slide, i) => {
+      const hidden = stage && i !== index;
+      slide.toggleAttribute('data-off', hidden);
+      slide.toggleAttribute('inert', hidden);
+      if (hidden) slide.setAttribute('aria-hidden', 'true');
+      else slide.removeAttribute('aria-hidden');
+    });
+    pager.textContent = `${index + 1} / ${slides.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    showToolbar();
+  }
+  function go(target, scroll = true) {
+    index = Math.max(0, Math.min(slides.length - 1, target));
+    const focusedSlide = document.activeElement.closest('.deck-slide');
+    if (focusedSlide && focusedSlide !== slides[index]) {
+      document.activeElement.blur();
+    }
+    sync();
+    try { history.replaceState(null, '', `#${index + 1}`); } catch (_) {}
+    if (!stage && scroll) slides[index].scrollIntoView({ block: 'start' });
+  }
+  function layout() {
+    root.style.setProperty('--deck-s', String(Math.min(root.clientWidth / 1920, innerHeight / 1080)));
+    const wasStage = stage;
+    stage = !portrait.matches;
+    root.classList.toggle('deck-stage', stage);
+    sync();
+    if (stage) root.scrollTop = 0;
+    else if (wasStage) slides[index].scrollIntoView({ block: 'start' });
+  }
+  async function fullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (root.requestFullscreen) await root.requestFullscreen();
+    } catch (_) { showToolbar(); }
+  }
+  previous.addEventListener('click', () => go(index - 1));
+  next.addEventListener('click', () => go(index + 1));
+  document.getElementById('fullscreen').addEventListener('click', fullscreen);
+  document.getElementById('print').addEventListener('click', () => print());
+  addEventListener('resize', layout);
+  addEventListener('hashchange', () => go(hashIndex()));
+  addEventListener('pointermove', showToolbar, { passive: true });
+  addEventListener('keydown', event => {
+    if (viewer.open) return;
+    if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    // Preserve Enter and Space activation of links and toolbar buttons.
+    if (event.target.closest('a, button') && (event.key === ' ' || event.key === 'Enter')) return;
+    const key = event.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
+      event.preventDefault(); go(index + (event.shiftKey && key === ' ' ? -1 : 1));
+    } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(key)) {
+      event.preventDefault(); go(index - 1);
+    } else if (key === 'Home' || key === 'End') {
+      event.preventDefault(); go(key === 'Home' ? 0 : slides.length - 1);
+    } else if (/^[1-9]$/.test(key)) go(Number(key) - 1);
+    else if (key.toLowerCase() === 'f') fullscreen();
+  });
+  document.addEventListener('click', event => {
+    if (viewer.open || !stage || event.button !== 0 || event.target.closest('a, button, table, p, h1, h2, h3, li, .email, dialog') || String(getSelection())) return;
+    go(index + (event.clientX < innerWidth / 2 ? -1 : 1));
+  });
+  addEventListener('wheel', event => {
+    if (viewer.open || !stage || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelLocked = false; wheelTotal = 0; }, 250);
+    if (wheelLocked) return;
+    wheelTotal += event.deltaMode ? Math.sign(event.deltaY) * 60 : event.deltaY;
+    if (Math.abs(wheelTotal) >= 60) { wheelLocked = true; go(index + Math.sign(wheelTotal)); wheelTotal = 0; }
+  }, { passive: false });
+  document.addEventListener('touchstart', event => {
+    if (viewer.open) { touch = null; return; }
+    touch = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() } : null;
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { touch = null; });
+  document.addEventListener('touchend', event => {
+    if (viewer.open || !touch || !stage || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - touch.x;
+    const dy = event.changedTouches[0].clientY - touch.y;
+    if (Date.now() - touch.time < 700 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
+    touch = null;
+  }, { passive: true });
+  let scrollFrame = false;
+  addEventListener('scroll', () => {
+    if (stage || scrollFrame) return;
+    scrollFrame = true;
+    requestAnimationFrame(() => {
+      scrollFrame = false;
+      let nearest = 0;
+      slides.forEach((slide, i) => {
+        if (Math.abs(slide.getBoundingClientRect().top) < Math.abs(slides[nearest].getBoundingClientRect().top)) nearest = i;
+      });
+      if (nearest !== index) go(nearest, false);
+    });
+  }, { passive: true });
+  index = hashIndex();
+  layout();
+  go(index);
+})();
+
+// The original images remain ordinary links when JavaScript is unavailable.
+(() => {
+  'use strict';
+  const links = Array.from(document.querySelectorAll('.shot-link'));
+  const viewer = document.getElementById('screenshot-viewer');
+  const image = viewer.querySelector('img');
+  const caption = document.getElementById('screenshot-caption');
+  const close = document.getElementById('screenshot-close');
+  let selected = 0;
+  let opener = null;
+  let openedHash = '';
+  function show(target) {
+    selected = (target + links.length) % links.length;
+    const link = links[selected];
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+    caption.textContent = `${selected + 1} / ${links.length} · ${image.alt}`;
+    viewer.querySelector('.lightbox-stage').scrollTo(0, 0);
+  }
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    // Keep browser shortcuts such as opening the original in a new tab.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    opener = link;
+    openedHash = location.hash;
+    show(i);
+    viewer.showModal();
+    close.focus();
+  }));
+  document.getElementById('screenshot-previous').addEventListener('click', () => show(selected - 1));
+  document.getElementById('screenshot-next').addEventListener('click', () => show(selected + 1));
+  close.addEventListener('click', () => viewer.close());
+  image.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => event.stopPropagation());
+  viewer.addEventListener('close', () => {
+    if (opener && location.hash === openedHash && !opener.closest('[inert]')) {
+      opener.focus({ preventScroll: true });
+    }
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'Tab') {
+      const controls = Array.from(viewer.querySelectorAll('button:not(:disabled)'));
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      event.stopPropagation();
+      show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      viewer.close();
+    }
+  });
+  addEventListener('beforeprint', () => { if (viewer.open) viewer.close(); });
+})();
+</script>
+</body>
+</html>

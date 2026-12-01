@@ -1,0 +1,142 @@
+{
+  "app_version": "3.1.0",
+  "captured_on": "2026-11-30",
+  "platform": "macOS",
+  "event": {
+    "title": "JFIC - JACoW Fake International Conference",
+    "id": 37,
+    "server": "https://indico.jacow.org"
+  },
+  "screenshots": [
+    {
+      "file": "06-reviewer-setup-wizard_p.jpg",
+      "source": "JFIC-Review",
+      "caption": "JFIC-Review: the v3.1.0 Get started choices, including Open an abstracts file",
+      "sha256": "3e47754f5b8c517b3e3af3db048abfde96e58b1645689e6ca317fdc9e7a70b9b",
+      "maximized": false,
+      "window_logical_size": [
+        1280,
+        800
+      ],
+      "redacted": true
+    },
+    {
+      "file": "01-reviewer-abstracts_p.jpg",
+      "source": "JFIC-Review",
+      "caption": "JFIC-Review: the abstract list after live personal reviews finish loading",
+      "sha256": "32da3b9eaf3fea8c250948629f9db6ddd4b88d8282f140b72b3d0a8782c8ade4",
+      "maximized": false,
+      "window_logical_size": [
+        1280,
+        800
+      ],
+      "redacted": true
+    },
+    {
+      "file": "02-review-workspace_p.jpg",
+      "source": "JFIC-Review",
+      "caption": "JFIC-Review: My Reviews, the queue, priority choices and Submit button",
+      "sha256": "d8e6ad28146ae2f98194cfb0401500608f6fb1fff527e9135377625712533ed6",
+      "maximized": false,
+      "window_logical_size": [
+        837,
+        653
+      ],
+      "redacted": true
+    },
+    {
+      "file": "03-workspace-read-card_p.jpg",
+      "source": "JFIC-Review",
+      "caption": "JFIC-Review: an abstract card and the Review this abstract control",
+      "sha256": "624d9b226eb2e7a7a080670cd1488f98cf3c80d4026666cb220a91ce6b284bea",
+      "maximized": false,
+      "window_logical_size": [
+        837,
+        653
+      ],
+      "redacted": true
+    },
+    {
+      "file": "04-reviewer-metrics_p.jpg",
+      "source": "JFIC-Review",
+      "caption": "JFIC-Review: Metrics with the example cap of 25 per track",
+      "sha256": "0eaf24b802f4d60519fd51beab1421bb5a6b3cf4cc3fc28d8d7093c42cc78d7d",
+      "maximized": false,
+      "window_logical_size": [
+        837,
+        653
+      ],
+      "redacted": true
+    },
+    {
+      "file": "05-workspace-shortcuts_p.jpg",
+      "source": "JFIC-Review",
+      "caption": "JFIC-Review: built-in workspace keyboard shortcuts",
+      "sha256": "9d19eb3504ce1c04232811be4e33dae0b5523f39ecd8b4d1ecf4fab0d628dd82",
+      "maximized": false,
+      "window_logical_size": [
+        837,
+        653
+      ],
+      "redacted": true
+    },
+    {
+      "file": "07-manager-source-settings_p.jpg",
+      "source": "JFIC",
+      "caption": "JFIC: the manager’s live API source and Indico connection",
+      "sha256": "bba4f3f595caa286eaeecd1d43922c207bda4baa1efb94cb43ab7ff9cec23d06",
+      "maximized": false,
+      "window_logical_size": [
+        1280,
+        800
+      ],
+      "redacted": true
+    },
+    {
+      "file": "08-manager-export-settings_p.jpg",
+      "source": "JFIC",
+      "caption": "JFIC: actual abstract export controls in IDF v3.1.0",
+      "sha256": "a45042a43c5a2aff11dca83d1e98069027cbe20379adb9d362ab12304bdbd337",
+      "maximized": false,
+      "window_logical_size": [
+        1280,
+        800
+      ],
+      "redacted": true
+    },
+    {
+      "file": "09-export-idfa-save-dialog.jpg",
+      "source": "JFIC",
+      "caption": "JFIC: the suggested JFIC-abstracts-2026-11-30.idfa filename",
+      "sha256": "dd577c1ddd7b2ec0114cd8850e6b51e23b956fffdc9fa597b7866c0f538921d1",
+      "maximized": false,
+      "redacted": false
+    },
+    {
+      "file": "10-manager-vote-cap-audit_p.jpg",
+      "source": "JFIC",
+      "caption": "JFIC: the manager’s Vote Cap audit against the example cap of 25",
+      "sha256": "ee7b974152f88fb5778e3aab3070623924f3f196b355d90299795e6153a5d7de",
+      "maximized": false,
+      "window_logical_size": [
+        1280,
+        800
+      ],
+      "redacted": true
+    }
+  ],
+  "window_capture": {
+    "maximized": false,
+    "main_logical_size": [
+      1280,
+      800
+    ],
+    "review_workspace_logical_size": [
+      837,
+      653
+    ],
+    "review_workspace_size_basis": "restored normal window size",
+    "pixel_scale": 2,
+    "save_dialog": "natural size"
+  }
+}

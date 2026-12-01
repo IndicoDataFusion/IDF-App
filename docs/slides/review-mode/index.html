@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IDF v3.1.0 review-mode walkthrough for abstract reviewers: setup, the review workspace, priority votes and troubleshooting.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>IDF Review Mode — Reviewer Guide</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    /* Same 1920 × 1080 canvas, palette and type as ../cvent-sync/. */
+    :root { --paper: #f6f5f1; --navy: #14213d; --ink: #4a5568; --blue: #2b5fa8; --orange: #b4501f; --line: #d8d4c8; --deck-s: .5; }
+    * { box-sizing: border-box; }
+    html { margin: 0; background: #000; color-scheme: dark; scroll-snap-type: y mandatory; scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    body { margin: 0; }
+    main { color-scheme: light; }
+    .deck-slide { height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+    .deck-fit { flex: none; width: calc(1920px * var(--deck-s)); height: calc(1080px * var(--deck-s)); overflow: hidden; }
+    .deck-scaler { width: 1920px; height: 1080px; transform: scale(var(--deck-s)); transform-origin: 0 0; }
+    .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--paper); color: var(--ink); font: 30px/1.4 "IBM Plex Sans", Arial, system-ui, sans-serif; }
+    .content { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 38px; padding: 112px 128px 152px; }
+    .eyebrow { color: var(--orange); font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+    h1, h2, h3, p, ul, ol, pre { margin: 0; }
+    h1 { max-width: 1500px; color: var(--navy); font-size: 96px; font-weight: 700; line-height: 1.1; }
+    h2 { color: var(--navy); font-size: 64px; font-weight: 700; line-height: 1.15; }
+    h3 { color: var(--navy); font-size: 36px; font-weight: 700; line-height: 1.2; }
+    .lead { max-width: 1500px; font-size: 36px; line-height: 1.35; }
+    .body { display: flex; flex-direction: column; gap: 24px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .columns.three { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .panel { display: flex; flex-direction: column; gap: 20px; padding: 36px; border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+    .panel .step { color: var(--blue); font-size: 24px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .panel p { font-size: 29px; }
+    .callout { padding: 26px 32px; background: #e9edf3; border-left: 6px solid var(--blue); border-radius: 0 12px 12px 0; font-size: 29px; }
+    .callout.warm { background: #f6e8d8; border-color: var(--orange); }
+    .small { font-size: 27px; }
+    .spaced { display: flex; flex-direction: column; gap: 26px; }
+    ul, ol { padding-left: 38px; }
+    li + li { margin-top: 16px; }
+    li::marker { color: var(--blue); font-weight: 600; }
+    a { color: var(--blue); text-decoration: underline; text-underline-offset: 5px; }
+    a:focus-visible, button:focus-visible { outline: 4px solid #f2a65a; outline-offset: 5px; }
+    code, kbd, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    code { font-size: .9em; }
+    kbd { font-size: .9em; font-weight: 500; white-space: nowrap; }
+    table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 29px; line-height: 1.35; }
+    th, td { padding: 19px 24px; border: 2px solid var(--line); vertical-align: top; text-align: left; overflow-wrap: break-word; }
+    th { background: #e9e7df; color: var(--navy); font-weight: 600; }
+    td { background: #fff; }
+    td:first-child { color: var(--navy); }
+    table.compact { font-size: 27px; }
+    table.compact th, table.compact td { padding: 15px 22px; }
+    .routine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .routine .panel { padding: 30px; }
+    .routine h3 { font-size: 32px; }
+    .routine p { font-size: 28px; }
+    .panel .number { color: var(--blue); font-size: 76px; font-weight: 700; line-height: 1.1; }
+    .footer { position: absolute; left: 128px; right: 128px; bottom: 56px; display: flex; justify-content: space-between; gap: 40px; color: #6a7179; font-size: 24px; line-height: 1.4; }
+    .footer span:last-child { flex: none; min-width: 70px; text-align: right; }
+    .dark { background: var(--navy); color: #dce3ef; }
+    .dark h1, .dark h2 { color: #f4f2ec; }
+    .dark .eyebrow, .dark h3 { color: #f2a65a; }
+    .dark .panel { background: #22335a; border-color: #22335a; }
+    .dark .footer { color: #9aa6bd; }
+    .dark a { color: #f2a65a; }
+    .cover .content { justify-content: center; gap: 40px; padding-top: 128px; padding-bottom: 160px; }
+    .cover .eyebrow { font-size: 30px; letter-spacing: 4px; }
+    .cover .lead { color: #c9d2e3; font-size: 40px; }
+    .section .content { justify-content: center; }
+    .section h2 { max-width: 1450px; font-size: 86px; }
+    .email { padding: 32px 40px; background: #fff; border: 2px solid var(--line); border-radius: 16px; font-size: 29px; line-height: 1.45; }
+    .email p + p { margin-top: 20px; }
+    .notes { display: none; }
+    .screenshot-content { gap: 28px; }
+    .screenshot-layout { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 48px; flex: 1; min-height: 0; align-items: center; }
+    .screenshot-copy { display: flex; flex-direction: column; gap: 28px; }
+    .screenshot-copy p { font-size: 30px; }
+    .screenshot-copy .small { font-size: 26px; }
+    .screenshot-figure { margin: 0; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+    .shot-link { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; border-radius: 12px; }
+    .shot-link img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; cursor: zoom-in; border-radius: 10px; }
+    .shot-link:hover { outline: 4px solid rgba(43,95,168,.45); outline-offset: 4px; }
+    figcaption { color: #6a7179; font-size: 23px; line-height: 1.35; }
+    .lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #fff; color: var(--navy); }
+    .lightbox[open] { display: flex; flex-direction: column; }
+    .lightbox::backdrop { background: rgba(255,255,255,.98); }
+    .lightbox-bar { display: flex; flex: none; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--paper); font: 16px/1.4 "IBM Plex Sans", Arial, system-ui, sans-serif; }
+    .lightbox-caption { flex: 1; min-width: 0; }
+    .lightbox-hint { opacity: .7; white-space: nowrap; }
+    .lightbox button { flex: none; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; font: inherit; cursor: pointer; }
+    .lightbox button:hover { background: #e9e7df; }
+    .lightbox-stage { display: flex; flex: 1; min-height: 0; overflow: auto; }
+    .lightbox-stage img { display: block; margin: auto; max-width: calc(100% - 40px); max-height: calc(100% - 24px); object-fit: contain; cursor: zoom-out; }
+    @media (max-width: 700px) { .lightbox-hint { display: none; } .lightbox-bar { gap: 8px; padding: 10px; font-size: 14px; } }
+    .deck-toolbar { position: fixed; z-index: 10; bottom: 6px; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 10px; padding: 3px 10px; color: #fff; background: rgba(0,0,0,.85); border: 1px solid #535353; border-radius: 999px; font: 12px/1 system-ui, sans-serif; opacity: 0; transition: opacity .2s; }
+    .deck-js .deck-toolbar { display: flex; }
+    .deck-toolbar[data-on], .deck-toolbar:hover, .deck-toolbar:focus-within { opacity: 1; }
+    .deck-toolbar button { color: inherit; border: 0; padding: 2px 8px; background: none; font: inherit; cursor: pointer; border-radius: 4px; }
+    .deck-toolbar button:disabled { opacity: .35; cursor: default; }
+    .deck-toolbar .pager { min-width: 60px; text-align: center; font-variant-numeric: tabular-nums; }
+    .deck-stage { overflow: hidden; }
+    .deck-stage main { position: fixed; inset: 0; }
+    .deck-stage .deck-slide { position: absolute; inset: 0; height: auto; z-index: 1; }
+    .deck-stage .deck-slide[data-off] { opacity: 0; pointer-events: none; z-index: 0; }
+    .deck-stage .deck-slide:not([data-off]) .slide { animation: arrive .2s ease-out; }
+    @keyframes arrive { from { opacity: .35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    @media (max-aspect-ratio: 1/1) { html { scroll-snap-type: y proximity; } .deck-slide { height: auto; padding: 6px 0; scroll-snap-stop: normal; } .deck-slide:first-child { padding-top: 0; } }
+    @page { size: 1920px 1080px; margin: 0; }
+    @media print {
+      html, body { background: none; overflow: visible !important; height: auto; color-scheme: light; }
+      main, .deck-stage main { position: static; }
+      .deck-slide, .deck-stage .deck-slide { display: block; position: static; height: auto; padding: 0; opacity: 1 !important; break-after: page; break-inside: avoid; }
+      .deck-slide:last-child { break-after: auto; }
+      .deck-fit { width: 1920px; height: 1080px; }
+      .deck-scaler { transform: none; }
+      .slide { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck-toolbar, .lightbox { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main aria-label="IDF v3.1.0 review-mode presentation">
+  <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide dark cover">
+      <div class="content">
+        <p class="eyebrow">IndicoDataFusion · User Guide · v3.1.0</p>
+        <h1>Abstract reviewing<br>with IDF</h1>
+        <p class="lead">Getting started in Review Mode<br>Reviewing your assigned abstracts on Indico</p>
+      </div>
+      <footer class="footer"><span>For abstract reviewers · Preparing the file? See the <a href="manager/">abstract manager guide</a></span><span>1</span></footer>
+      <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, AbstractReviewForm.svelte, ReviewWorkspace.svelte and DataExport.svelte. Visual reference: docs/slides/cvent-sync/index.html. All workflows describe v3.1.0. Screenshots show the native IDF v3.1.0 UI, using JFIC-Review for reviewer access. The manager steps are in manager/index.html. See screenshots/README.md for capture provenance.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content">
+        <p class="eyebrow">How Review Mode works</p><h2>A local file with live reviewing on Indico</h2>
+        <div class="columns three">
+          <article class="panel"><p class="step">1 · The manager’s file</p><h3>The abstract dataset</h3><p>The organizer supplies a packed <code>.idfa</code> file containing a snapshot of the event’s abstracts.</p><p>IDF reads the abstract text and the manager’s review policy from this file.</p></article>
+          <article class="panel"><p class="step">2 · Your personal token</p><h3>Your assignments</h3><p>Your own Indico account supplies your review tracks and your existing reviews.</p><p>Permissions come from your role on the event and the token’s scopes.</p></article>
+          <article class="panel"><p class="step">3 · Indico</p><h3>Your saved reviews</h3><p>Submit and update your reviews directly in Indico from IDF.</p><p>Only your own reviews appear in Review Mode.</p></article>
+        </div>
+        <p class="callout"><b>Reading the file can work offline.</b> Loading assignments and submitting reviews need internet access. You do not return an edited file to deliver your reviews.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>2</span></footer>
+      <aside class="notes">Sources at tag 3.1.0: backend/appmode/mode.go; backend/data/review_visibility.go; README.md. File content is a snapshot. Personal assignments and reviews load through the active token. Offline drafts do not automatically submit later.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Setup · Before you start</p><h2>What a reviewer needs</h2>
+        <div class="columns three">
+          <article class="panel"><p class="step">1 · IDF</p><h3>Install v3.1.0</h3><p>Download the package for Windows, macOS or Linux from the <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.0" target="_blank" rel="noopener">IDF release page</a>.</p><p>Reviewers need v3.1.0 to open the packed <code>.idfa</code> format.</p></article>
+          <article class="panel"><p class="step">2 · Organizer’s pack</p><h3>Save the abstracts</h3><p>Keep the supplied <code>.idfa</code> file in a stable local folder.</p><p>Have the event address, deadline and assessment guidance ready.</p></article>
+          <article class="panel"><p class="step">3 · Indico</p><h3>Use your account</h3><p>The organizer must assign your Indico account as a reviewer for the event’s tracks.</p><p>Create your own API token on that same Indico server.</p></article>
+        </div><p class="callout warm">A token’s scopes do not grant a reviewer role. The event’s reviewer assignments must also be correct.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>3</span></footer>
+      <aside class="notes">Sources: README.md; CHANGELOG.md 3.1.0; frontend/src/utils/setupWizard.js. Follow the release’s platform installation notes if the OS blocks opening the package. Each reviewer uses their own personal token, never the manager’s token.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="4" aria-roledescription="slide" aria-label="Slide 4 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Setup · Personal API token</p><h2>The token scopes for reviewing</h2>
+        <p>In Indico: <b>My profile › API tokens › Create new token</b>. Name it, select these scopes and copy the token when Indico shows it.</p>
+        <table><colgroup><col style="width:44%"><col></colgroup><thead><tr><th>Scope label in Indico</th><th>What it enables in IDF</th></tr></thead><tbody>
+          <tr><td><b>User information (read only)</b></td><td>Display the account that owns the token.</td></tr>
+          <tr><td><b>Classic API (read only)</b></td><td>Read event information and contributions.</td></tr>
+          <tr><td><b>Everything (only GET)</b></td><td>Load abstracts and review assignments.</td></tr>
+          <tr><td><b>Everything (all methods)</b></td><td><b>Submit and update reviews.</b> Reviewers who will save reviews need this scope.</td></tr>
+        </tbody></table>
+        <p class="small">Indico shows a new token only once. IDF stores its secret in the OS keyring. The Event registrants scope is for organizers who manage registrations.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>4</span></footer>
+      <aside class="notes">Source: frontend/src/utils/setupWizard.js TOKEN_SCOPES; frontend/src/components/setup/TokenHelp.svelte. Scope IDs: read:user, read:legacy_api, read:everything, full:everything. The general wizard calls all-methods optional because it supports reading, but reviewing users need it for saves. Unlike the older Cvent deck, this walkthrough does not ask reviewers for the registration scope.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="5" data-screenshot-slide="06-reviewer-setup-wizard_p.jpg" aria-roledescription="slide" aria-label="Slide 5 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Setup · First launch</p><h2>The Setup Wizard’s reviewer route</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>In <b>Get started</b>, choose <b>Open an abstracts file</b> for the reviewer workflow.</p><p>The file opens for reading without a token. Add your own token to load assignments and submit reviews.</p><p><b>Connect to an Indico event</b> serves the manager’s live API workflow.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="screenshots/06-reviewer-setup-wizard_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: the v3.1.0 Get started choices, including Open an abstracts file"><img src="screenshots/06-reviewer-setup-wizard_p.jpg" alt="JFIC-Review: the v3.1.0 Get started choices, including Open an abstracts file" decoding="async"></a>
+            <figcaption>JFIC-Review: the v3.1.0 Get started choices, including Open an abstracts file</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>5</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="6" aria-roledescription="slide" aria-label="Slide 6 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Setup · Open an abstracts file</p><h2>The reviewer’s first launch</h2>
+        <div class="columns">
+          <article class="panel"><p class="step">1 · File</p><h3>Open the organizer’s export</h3><p>In <b>Get started</b>, choose <b>Open an abstracts file</b>.</p><p>Choose <b>Browse…</b> and select the <code>.idfa</code> file.</p><p>Check its event, server and abstract count. A new source takes the event details from the file.</p></article>
+          <article class="panel"><p class="step">2 · Account</p><h3>Add your personal token</h3><p>Under <b>Review on Indico (optional)</b>, choose a saved token or paste your own new token.</p><p>Choose <b>Check connection</b>. Confirm your identity and reviewing access.</p><p>Choose <b>Save &amp; open</b> to activate the source.</p></article>
+        </div><p class="callout">For an existing setup: <b>Settings › Data Sources</b>, edit the source, under <b>Abstracts source</b> choose <b>Abstracts file</b> and set its path. Choose <b>Save</b> in the dialog or <b>Apply</b> in the settings list.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>6</span></footer>
+      <aside class="notes">Sources: SetupWizard.svelte; DataSourceEditor.svelte; CHANGELOG.md. If the check is not current, the final button reads Check &amp; save. Reading without a token is supported, but submitting reviewers must choose a token. A source whose server or event differs from the file refuses that file when saving settings.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="7" aria-roledescription="slide" aria-label="Slide 7 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Setup · Identity and access</p><h2>The right account, event and mode</h2>
+        <p>Check the source switcher’s server and event ID. Click your profile picture in the title bar to see the token’s account and event access.</p>
+        <table><colgroup><col style="width:24%"><col style="width:43%"><col></colgroup><thead><tr><th>IDF shows</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+          <tr><td><b>Review Mode</b></td><td>A file supplies abstracts and a token is set that Indico has not refused for reviewing. Offline, IDF stays in Review Mode until it can check.</td><td>Wait for personal reviews to load, then open My Reviews.</td></tr>
+          <tr><td><b>Reading Mode</b></td><td>No usable token, no reviewer rights, or a mismatched event.</td><td>Read the notice. Add or update the token, or check the source and role.</td></tr>
+          <tr><td><b>Read-only token</b></td><td>Personal reviews may load, but submitting is disabled.</td><td>Use a token with Everything (all methods).</td></tr>
+        </tbody></table><p class="callout">The profile card’s <b>Check again</b> asks Indico to recheck access. Review Mode alone does not prove the token can write.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>7</span></footer>
+      <aside class="notes">Sources: backend/appmode/mode.go; TokenAccessSummary.svelte; CHANGELOG.md. A token can remain in Review Mode while CanWrite is denied. Submit capability may only become known after a save attempt. The app hides Contributions and Registrations in Review/Reading modes.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="8" data-screenshot-slide="01-reviewer-abstracts_p.jpg" aria-roledescription="slide" aria-label="Slide 8 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Review Mode · Main window</p><h2>The abstract list in Review Mode</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>The source switcher identifies <b>JFIC-Review</b> and event 37. The status bar shows <b>Review Mode</b> and <b>v3.1.0</b>.</p><p>Use <b>My Reviews</b> at the right of the Abstracts toolbar to open your workspace.</p><p>Your review controls appear in the <b>My Review</b> column.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="screenshots/01-reviewer-abstracts_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: the abstract list after live personal reviews finish loading"><img src="screenshots/01-reviewer-abstracts_p.jpg" alt="JFIC-Review: the abstract list after live personal reviews finish loading" decoding="async"></a>
+            <figcaption>JFIC-Review: the abstract list after live personal reviews finish loading</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>8</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="9" aria-roledescription="slide" aria-label="Slide 9 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Review workspace · Your queue</p><h2>My Reviews gathers your assigned abstracts</h2>
+        <p>Open the <b>Abstract</b> tab and click the <b>My Reviews</b> icon at the right of the toolbar, or click an abstract’s <b>Review</b> button. Use the track filter and <b>All / To do / Done</b> to focus the queue.</p>
+        <table class="compact"><colgroup><col style="width:28%"><col></colgroup><thead><tr><th>Queue label</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td><b>To do</b></td><td>Assigned and open, with no saved personal review yet.</td></tr>
+          <tr><td><b>First / Second</b></td><td>Your saved review carries that priority vote.</td></tr>
+          <tr><td><b>Reviewed</b></td><td>You have a saved review without a First or Second vote.</td></tr>
+          <tr><td><b>Closed</b></td><td>Reviewing is unavailable: the abstract is no longer Submitted, or this token cannot submit reviews.</td></tr>
+          <tr><td><b>Draft dot</b></td><td>Local edits remain unsaved. They have not reached Indico.</td></tr>
+        </tbody></table><p class="small">The read button opens the full abstract card. Drag the queue edge to resize it. Follow main window keeps both windows on the selected abstract.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>9</span></footer>
+      <aside class="notes">Sources: ReviewQueue.svelte; ReviewWorkspace.svelte; AbstractPage.svelte. The queue is based on the user’s review-track assignments. The file can contain abstracts outside those assignments. Only abstracts still in the Submitted state can be reviewed; accepted, rejected, merged, duplicate or withdrawn abstracts cannot. The dedicated window has a docked fallback if it cannot open.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="10" data-screenshot-slide="02-review-workspace_p.jpg" aria-roledescription="slide" aria-label="Slide 10 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Review workspace · Queue and form</p><h2>Your queue beside the review form</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>The left side lists your assigned abstracts with track and status filters.</p><p>The review form appears on the right, with the track’s votes used. Scroll within the form to reach <b>Submit</b>.</p><p><b>Next to review</b> and <b>Next after save</b> support working through the queue.</p><p class="small">This JFIC example uses a cap of 25. Mark as Duplicate is disabled by the export policy.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="screenshots/02-review-workspace_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: My Reviews, the queue, priority choices and Submit button"><img src="screenshots/02-review-workspace_p.jpg" alt="JFIC-Review: My Reviews, the queue, priority choices and Submit button" decoding="async"></a>
+            <figcaption>JFIC-Review: My Reviews, the queue, priority choices and Submit button</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>10</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="11" data-screenshot-slide="03-workspace-read-card_p.jpg" aria-roledescription="slide" aria-label="Slide 11 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Review workspace · Reading</p><h2>The full abstract without leaving the queue</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>Click the queue’s read icon (or press <b>v</b> in the dedicated review window) to open the full abstract card.</p><p>Read the text and track information, then choose <b>Review this abstract</b> to return to the form.</p><p>The card and queue stay together in the same workspace.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="screenshots/03-workspace-read-card_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: an abstract card and the Review this abstract control"><img src="screenshots/03-workspace-read-card_p.jpg" alt="JFIC-Review: an abstract card and the Review this abstract control" decoding="async"></a>
+            <figcaption>JFIC-Review: an abstract card and the Review this abstract control</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>11</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="12" aria-roledescription="slide" aria-label="Slide 12 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide dark">
+      <div class="content"><p class="eyebrow">The review routine</p><h2>Six steps for each abstract</h2>
+        <div class="routine">
+          <article class="panel"><h3>1 · Read</h3><p>Open the full abstract card from the queue. Use the event’s assessment guidance.</p></article>
+          <article class="panel"><h3>2 · Select the track</h3><p>Choose the applicable review track when more than one is available.</p></article>
+          <article class="panel"><h3>3 · Set priority</h3><p>Choose Neither, First or Second where the event supplies those choices. Check votes left.</p></article>
+          <article class="panel"><h3>4 · Propose an action</h3><p>Choose an available action and any required type, destination tracks or related abstract.</p></article>
+          <article class="panel"><h3>5 · Comment and submit</h3><p>Explain your recommendation as requested by the organizer. Choose Submit.</p></article>
+          <article class="panel"><h3>6 · Verify</h3><p>Wait for the saved message and queue update. Reopen the review to confirm it.</p></article>
+        </div><p class="small">Next to review finds the next unreviewed abstract. Next after save advances only after a successful save.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>12</span></footer>
+      <aside class="notes">Sources: AbstractReviewForm.svelte; ReviewWorkspace.svelte. Exact button labels: Submit for a new review, Update for an existing review. Comment is optional in the UI, but the organizer may require a rationale. Do not submit practice recommendations to a live event unless intended.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="13" aria-roledescription="slide" aria-label="Slide 13 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Review form · The recommendation</p><h2>What goes into a review</h2>
+        <table><colgroup><col style="width:29%"><col></colgroup><thead><tr><th>Field</th><th>Reviewer action</th></tr></thead><tbody>
+          <tr><td><b>Review track</b></td><td>For a new review assigned to you on several tracks, pick the track. An existing review keeps its track.</td></tr>
+          <tr><td><b>Priority</b></td><td>Choose Neither, First or Second if those priority questions are present.</td></tr>
+          <tr><td><b>Proposed Action</b></td><td>Select an action Indico offers and the export policy permits.</td></tr>
+          <tr><td><b>Proposed Type</b></td><td>For Accept, optionally choose a contribution type. — None — is allowed.</td></tr>
+          <tr><td><b>Comment</b></td><td>Write the rationale the organizer expects. The field is optional in IDF.</td></tr>
+        </tbody></table><p class="callout warm">Your proposed action is a recommendation. The abstract manager makes the final decision.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>13</span></footer>
+      <aside class="notes">Source: AbstractReviewForm.svelte. v3.1.0 only saves the First/Second priority questions; earlier instructions to fill arbitrary event review questions do not apply. Live Indico form choices drive available types/actions/targets.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="14" aria-roledescription="slide" aria-label="Slide 14 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Priority · Votes per track</p><h2>First and Second share one cap</h2>
+        <div class="columns three">
+          <article class="panel"><p class="step">How votes count</p><h3>One vote</h3><p>First uses one vote on the selected review track.</p><p>Second also uses one vote. Neither uses no vote.</p></article>
+          <article class="panel"><p class="step">Example · Cap of 10</p><p class="number">6 + 4 = 10</p><h3>The track is full</h3><p>Six First votes and four Second votes use the combined cap of ten.</p></article>
+          <article class="panel"><p class="step">At the cap</p><h3>Free a vote to add one</h3><p>Change another saved review on that track to Neither before giving a new priority vote.</p><p>You can switch an existing vote between First and Second at the cap.</p></article>
+        </div><p class="callout">The manager sets the cap in the <code>.idfa</code> file. The default is 10 per reviewer per track. You can review more abstracts using Neither.</p>
+      </div><footer class="footer"><span>IDF · Review Mode · Example shown; use your event’s displayed cap</span><span>14</span></footer>
+      <aside class="notes">Sources: AbstractReviewForm.svelte; backend/data/review_policy.go; CHANGELOG.md. The example is illustrative. Each reviewer has a separate cap on each track. Votes already saved on Indico affect the count. Plain JSON files do not supply a trusted cap; IDF applies the default.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="15" aria-roledescription="slide" aria-label="Slide 15 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Proposals · When enabled</p><h2>Additional actions use Indico’s choices</h2>
+        <table><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>Proposed action</th><th>What you must select</th></tr></thead><tbody>
+          <tr><td><b>Change tracks</b></td><td>One or more eligible destination tracks from Indico’s live review form.</td></tr>
+          <tr><td><b>Mark as duplicate</b></td><td>The eligible related abstract that this submission duplicates. Check its number and title.</td></tr>
+          <tr><td><b>Merge</b></td><td>The eligible related abstract to merge with. Explain the recommendation in the comment.</td></tr>
+        </tbody></table>
+        <p class="callout">When you review from an abstracts file, the manager must enable each proposal in the .idfa export. Indico must also offer it for your review.</p>
+        <p>If a choice is disabled, read its reason. <b>Reload review choices</b> refreshes the live options. These proposals leave the administrative decision to the manager.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>15</span></footer>
+      <aside class="notes">Sources: AbstractReviewForm.svelte; backend/services/review_options.go; backend/data/review_actions.go. Restrictions are enforced on save. Related target choices come from Indico’s accessible targets, not arbitrary local-file rows. A saved target can become unavailable and must be replaced with a currently eligible option.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="16" aria-roledescription="slide" aria-label="Slide 16 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Saving · Updating · Local work</p><h2>Saved reviews, drafts and private notes</h2>
+        <div class="columns three">
+          <article class="panel"><p class="step">Saved in Indico</p><h3>Submit or Update</h3><p>Wait for <b>Saved review for #…</b> and the queue status to change.</p><p>To revise your own review, reopen the same abstract and track, edit it and choose <b>Update</b>.</p></article>
+          <article class="panel"><p class="step">Local draft</p><h3>Still unsaved</h3><p>A dot beside the abstract marks edits that IDF keeps locally.</p><p>The draft stays until you save or cancel. A draft does not submit the review to Indico.</p></article>
+          <article class="panel"><p class="step">Private metadata</p><h3>Stars, tags and notes</h3><p>Use these to organize your own work on this computer.</p><p>Put the rationale for the submitted recommendation in the review’s <b>Comment</b> field.</p></article>
+        </div><p class="callout">While IDF loads your reviews or abstracts from Indico, Submit and Update are disabled. Your edits stay in the form; save once loading finishes. After a connection error, check the existing review before retrying.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>16</span></footer>
+      <aside class="notes">Sources: ReviewWorkspace.svelte; AbstractReviewForm.svelte; frontend/src/lib/reviewWorkspaceStore.js; README.md. Drafts and position persist per source. Cancel discards edits. Local metadata uses SQLite and is separate from review comments. Reopen if another window has already updated a review on the same track.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="17" aria-roledescription="slide" aria-label="Slide 17 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Review workspace · Metrics</p><h2>Progress and remaining work</h2>
+        <div class="columns">
+          <article class="panel"><h3>Your review progress</h3><ul><li>Reviewed and to-do counts for your assignments.</li><li>Recent activity and an estimated finish date when available.</li><li>Your priority and proposed-action split, with reviews by day.</li></ul></article>
+          <article class="panel"><h3>Each assigned track</h3><ul><li>Completion and priority votes used.</li><li><b>Near cap / Full / Over cap</b> warnings.</li><li>A track filter to focus the abstract list on the work you want to finish.</li></ul></article>
+        </div><p class="callout">Before ending a session, check every assigned track and resolve local drafts. Compare your pace with the organizer’s deadline.</p>
+        <p class="small">A finish estimate reflects recent review activity. The organizer’s deadline still applies.</p>
+      </div><footer class="footer"><span>IDF · Review Mode · My Reviews › Metrics</span><span>17</span></footer>
+      <aside class="notes">Sources: ReviewMetrics.svelte; ReviewWorkspace.svelte; CHANGELOG.md. Metrics replaces the old personal-review chart tab and per-track vote table in v3.1.0. It shows the current reviewer’s data. Manager-wide Vote Cap auditing is separate and requires API mode.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="18" data-screenshot-slide="04-reviewer-metrics_p.jpg" aria-roledescription="slide" aria-label="Slide 18 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Review workspace · Metrics</p><h2>Completion and votes used on each track</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>The <b>Metrics</b> tab shows your remaining work, recent activity and local drafts.</p><p>The track table pairs completion with <b>votes used / cap</b>. The filter icon focuses the main abstract list.</p><p>The example shows 23 reviewed and 135 to do. Your counts will differ.</p><p class="small">A dash for the finish estimate means there is not enough recent activity to estimate it.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="screenshots/04-reviewer-metrics_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: Metrics with the example cap of 25 per track"><img src="screenshots/04-reviewer-metrics_p.jpg" alt="JFIC-Review: Metrics with the example cap of 25 per track" decoding="async"></a>
+            <figcaption>JFIC-Review: Metrics with the example cap of 25 per track</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>18</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="19" aria-roledescription="slide" aria-label="Slide 19 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Review workspace · Keyboard</p><h2>Shortcuts while reviewing</h2>
+        <table class="compact"><colgroup><col style="width:38%"><col></colgroup><thead><tr><th>Key in the review workspace</th><th>Action</th></tr></thead><tbody>
+          <tr><td><kbd>j / k</kbd> or <kbd>↓ / ↑</kbd></td><td>Next / previous abstract in the queue.</td></tr>
+          <tr><td><kbd>n</kbd> / <kbd>v</kbd></td><td>Next abstract to review / read the full abstract card.</td></tr>
+          <tr><td><kbd>0 / 1 / 2</kbd></td><td>Priority: Neither / First / Second.</td></tr>
+          <tr><td><kbd>a / r</kbd> / <kbd>c</kbd></td><td>Propose Accept / Reject, or write a comment.</td></tr>
+          <tr><td><kbd>Ctrl/⌘ + Enter</kbd></td><td>Save. Add Shift to save and move to the next abstract to review.</td></tr>
+          <tr><td><kbd>/</kbd> / <kbd>?</kbd> / <kbd>Esc</kbd></td><td>Track filter / shortcut list / leave a text field or close the card or help.</td></tr>
+        </tbody></table><p class="small">Letter shortcuts pause while you type. These apply to the dedicated review window. Use the visible controls if the workspace docks in the main window.</p>
+      </div><footer class="footer"><span>IDF · Review Mode · These are app shortcuts, not this slide deck’s navigation</span><span>19</span></footer>
+      <aside class="notes">Source: ReviewWorkspace.svelte SHORTCUTS and key handler. Keyboard shortcut handling is enabled for the dedicated review window. Saving shortcuts apply the same validation and permission checks as the buttons.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="20" data-screenshot-slide="05-workspace-shortcuts_p.jpg" aria-roledescription="slide" aria-label="Slide 20 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content screenshot-content"><p class="eyebrow">Review workspace · Shortcut help</p><h2>The shortcut list inside the app</h2>
+        <div class="screenshot-layout">
+          <div class="screenshot-copy"><p>Click the keyboard icon or press <b>?</b> to show this list in the review workspace.</p><p>Use <b>j / k</b> to move, <b>v</b> to read, and <b>Ctrl/⌘ + Enter</b> to save an intended review.</p><p>Press <b>Esc</b> to close the help.</p></div>
+          <figure class="screenshot-figure">
+            <a class="shot-link" href="screenshots/05-workspace-shortcuts_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: built-in workspace keyboard shortcuts"><img src="screenshots/05-workspace-shortcuts_p.jpg" alt="JFIC-Review: built-in workspace keyboard shortcuts" decoding="async"></a>
+            <figcaption>JFIC-Review: built-in workspace keyboard shortcuts</figcaption>
+          </figure>
+        </div>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>20</span></footer>
+      <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="21" aria-roledescription="slide" aria-label="Slide 21 of 21">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">When something is wrong</p><h2>Reviewer troubleshooting</h2>
+        <table class="compact"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>Problem</th><th>What to check</th></tr></thead><tbody>
+          <tr><td><b>Reading Mode</b></td><td>Follow the notice: Add API token, Update API token, Check again or Edit data source. Check your reviewer role, and that the source’s event matches the file.</td></tr>
+          <tr><td><b>No assigned abstracts</b></td><td>Correct account, active event and track assignments. Clear track and To do filters.</td></tr>
+          <tr><td><b>Save unavailable</b></td><td>Loading progress, required choices, token write scope, vote cap, whether the abstract is still open, and (for Update) whether anything changed.</td></tr>
+          <tr><td><b>.idfa file refused</b></td><td>The file was changed after export and fails its checksum. Ask the manager for a fresh copy.</td></tr>
+          <tr><td><b>Network error on save</b></td><td>Restore connectivity, reopen the current review and inspect it before retrying.</td></tr>
+        </tbody></table><p class="small">Report the event, abstract number and exact message to your manager. Keep the token secret. If the installer will not open, follow the platform’s release notes.</p>
+      </div><footer class="footer"><span>IDF · Review Mode · v3.1.0 · <a href="../../">Documentation</a> / <a href="manager/">Abstract manager guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>21</span></footer>
+      <aside class="notes">Sources: backend/appmode/mode.go; AbstractReviewForm.svelte; ReviewWorkspace.svelte; backend/abstractsfile/abstractsfile.go. Only abstracts still in the Submitted state can be reviewed; accepted, rejected, merged, duplicate or withdrawn abstracts cannot. A changed packed file fails checksum validation. Plain JSON still opens, but its vote-cap policy is ignored and the default applies.</aside>
+    </div></div></div>
+  </section>
+</main>
+<nav class="deck-toolbar" aria-label="Slide navigation" data-on>
+  <button type="button" id="previous" aria-label="Previous slide">‹ Previous</button>
+  <span class="pager" aria-live="polite" aria-atomic="true">1 / 21</span>
+  <button type="button" id="next" aria-label="Next slide">Next ›</button>
+  <button type="button" id="fullscreen" aria-label="Toggle full screen" title="Full screen (F)">Full screen</button>
+  <button type="button" id="print" title="Print all slides or save as PDF">Print</button>
+</nav>
+<dialog class="lightbox" id="screenshot-viewer" aria-labelledby="screenshot-caption">
+  <header class="lightbox-bar">
+    <span class="lightbox-caption" id="screenshot-caption" aria-live="polite"></span>
+    <span class="lightbox-hint">Click image or Esc to close · ← → browse</span>
+    <button type="button" id="screenshot-previous" aria-label="Previous screenshot">‹</button>
+    <button type="button" id="screenshot-next" aria-label="Next screenshot">›</button>
+    <button type="button" id="screenshot-close" aria-label="Close screenshot viewer">Close ×</button>
+  </header>
+  <div class="lightbox-stage"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  root.classList.add('deck-js');
+  const slides = Array.from(document.querySelectorAll('.deck-slide'));
+  const toolbar = document.querySelector('.deck-toolbar');
+  const pager = toolbar.querySelector('.pager');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  const viewer = document.getElementById('screenshot-viewer');
+  const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+  let index = 0, hideTimer, wheelTimer, wheelTotal = 0, wheelLocked = false;
+  let touch = null, stage = false;
+  const hashIndex = () => {
+    const match = /^#(\d+)$/.exec(location.hash);
+    return match ? Math.min(slides.length - 1, Math.max(0, Number(match[1]) - 1)) : 0;
+  };
+  function showToolbar() {
+    toolbar.setAttribute('data-on', '');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => toolbar.removeAttribute('data-on'), 2200);
+  }
+  function sync() {
+    slides.forEach((slide, i) => {
+      const hidden = stage && i !== index;
+      slide.toggleAttribute('data-off', hidden);
+      slide.toggleAttribute('inert', hidden);
+      if (hidden) slide.setAttribute('aria-hidden', 'true');
+      else slide.removeAttribute('aria-hidden');
+    });
+    pager.textContent = `${index + 1} / ${slides.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    showToolbar();
+  }
+  function go(target, scroll = true) {
+    index = Math.max(0, Math.min(slides.length - 1, target));
+    const focusedSlide = document.activeElement.closest('.deck-slide');
+    if (focusedSlide && focusedSlide !== slides[index]) {
+      document.activeElement.blur();
+    }
+    sync();
+    try { history.replaceState(null, '', `#${index + 1}`); } catch (_) {}
+    if (!stage && scroll) slides[index].scrollIntoView({ block: 'start' });
+  }
+  function layout() {
+    root.style.setProperty('--deck-s', String(Math.min(root.clientWidth / 1920, innerHeight / 1080)));
+    const wasStage = stage;
+    stage = !portrait.matches;
+    root.classList.toggle('deck-stage', stage);
+    sync();
+    if (stage) root.scrollTop = 0;
+    else if (wasStage) slides[index].scrollIntoView({ block: 'start' });
+  }
+  async function fullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (root.requestFullscreen) await root.requestFullscreen();
+    } catch (_) { showToolbar(); }
+  }
+  previous.addEventListener('click', () => go(index - 1));
+  next.addEventListener('click', () => go(index + 1));
+  document.getElementById('fullscreen').addEventListener('click', fullscreen);
+  document.getElementById('print').addEventListener('click', () => print());
+  addEventListener('resize', layout);
+  addEventListener('hashchange', () => go(hashIndex()));
+  addEventListener('pointermove', showToolbar, { passive: true });
+  addEventListener('keydown', event => {
+    if (viewer.open) return;
+    if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    // Preserve Enter and Space activation of links and toolbar buttons.
+    if (event.target.closest('a, button') && (event.key === ' ' || event.key === 'Enter')) return;
+    const key = event.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
+      event.preventDefault(); go(index + (event.shiftKey && key === ' ' ? -1 : 1));
+    } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(key)) {
+      event.preventDefault(); go(index - 1);
+    } else if (key === 'Home' || key === 'End') {
+      event.preventDefault(); go(key === 'Home' ? 0 : slides.length - 1);
+    } else if (/^[1-9]$/.test(key)) go(Number(key) - 1);
+    else if (key.toLowerCase() === 'f') fullscreen();
+  });
+  document.addEventListener('click', event => {
+    if (viewer.open || !stage || event.button !== 0 || event.target.closest('a, button, table, p, h1, h2, h3, li, .email, dialog') || String(getSelection())) return;
+    go(index + (event.clientX < innerWidth / 2 ? -1 : 1));
+  });
+  addEventListener('wheel', event => {
+    if (viewer.open || !stage || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelLocked = false; wheelTotal = 0; }, 250);
+    if (wheelLocked) return;
+    wheelTotal += event.deltaMode ? Math.sign(event.deltaY) * 60 : event.deltaY;
+    if (Math.abs(wheelTotal) >= 60) { wheelLocked = true; go(index + Math.sign(wheelTotal)); wheelTotal = 0; }
+  }, { passive: false });
+  document.addEventListener('touchstart', event => {
+    if (viewer.open) { touch = null; return; }
+    touch = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() } : null;
+  }, { passive: true });
+  document.addEventListener('touchcancel', () => { touch = null; });
+  document.addEventListener('touchend', event => {
+    if (viewer.open || !touch || !stage || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - touch.x;
+    const dy = event.changedTouches[0].clientY - touch.y;
+    if (Date.now() - touch.time < 700 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
+    touch = null;
+  }, { passive: true });
+  let scrollFrame = false;
+  addEventListener('scroll', () => {
+    if (stage || scrollFrame) return;
+    scrollFrame = true;
+    requestAnimationFrame(() => {
+      scrollFrame = false;
+      let nearest = 0;
+      slides.forEach((slide, i) => {
+        if (Math.abs(slide.getBoundingClientRect().top) < Math.abs(slides[nearest].getBoundingClientRect().top)) nearest = i;
+      });
+      if (nearest !== index) go(nearest, false);
+    });
+  }, { passive: true });
+  index = hashIndex();
+  layout();
+  go(index);
+})();
+
+// The original images remain ordinary links when JavaScript is unavailable.
+(() => {
+  'use strict';
+  const links = Array.from(document.querySelectorAll('.shot-link'));
+  const viewer = document.getElementById('screenshot-viewer');
+  const image = viewer.querySelector('img');
+  const caption = document.getElementById('screenshot-caption');
+  const close = document.getElementById('screenshot-close');
+  let selected = 0;
+  let opener = null;
+  let openedHash = '';
+  function show(target) {
+    selected = (target + links.length) % links.length;
+    const link = links[selected];
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+    caption.textContent = `${selected + 1} / ${links.length} · ${image.alt}`;
+    viewer.querySelector('.lightbox-stage').scrollTo(0, 0);
+  }
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    // Keep browser shortcuts such as opening the original in a new tab.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    opener = link;
+    openedHash = location.hash;
+    show(i);
+    viewer.showModal();
+    close.focus();
+  }));
+  document.getElementById('screenshot-previous').addEventListener('click', () => show(selected - 1));
+  document.getElementById('screenshot-next').addEventListener('click', () => show(selected + 1));
+  close.addEventListener('click', () => viewer.close());
+  image.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => event.stopPropagation());
+  viewer.addEventListener('close', () => {
+    if (opener && location.hash === openedHash && !opener.closest('[inert]')) {
+      opener.focus({ preventScroll: true });
+    }
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'Tab') {
+      const controls = Array.from(viewer.querySelectorAll('button:not(:disabled)'));
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      event.stopPropagation();
+      show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      viewer.close();
+    }
+  });
+  addEventListener('beforeprint', () => { if (viewer.open) viewer.close(); });
+})();
+</script>
+</body>
+</html>
