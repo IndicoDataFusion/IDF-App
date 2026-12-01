@@ -149,10 +149,12 @@
   <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Live connection</p><h2>A live source with abstract-management access</h2>
-        <div class="columns">
-          <article class="panel"><h3>In IDF</h3><ol><li>Choose <b>Connect to an Indico event</b> in Get started.</li><li>Paste the event page address and your manager token.</li><li>Choose <b>Check connection</b>. Verify your account, event and abstract-management access.</li><li>Choose <b>Save &amp; open</b>. Keep <b>Abstracts source</b> on <b>Live Indico API</b>.</li></ol></article>
-          <article class="panel"><h3>In Indico and event guidance</h3><ul><li>Confirm reviewers and their track assignments.</li><li>Set the review deadline and assessment rubric.</li><li>Agree the combined First/Second vote cap and additional proposal policy.</li><li>Tell reviewers how to report conflicts or inaccessible work.</li></ul></article>
-        </div><p class="callout">A file-backed reviewer source cannot export abstracts. Broad token scopes do not create abstract-management permission on the event.</p>
+        <article class="panel">
+          <p>Already have a working live source with abstract-management access for this event? Skip <b>Get started</b> and use it.</p>
+          <ol><li>In <b>Get started</b>, choose <b>Connect to an Indico event</b>.</li><li>Paste the event page address and your manager token.</li><li>Choose <b>Check connection</b>; verify your account, event and abstract-management access.</li><li>Choose <b>Save &amp; open</b>; keep <b>Abstracts source</b> on <b>Live Indico API</b>.</li></ol>
+          <p class="small">A file-backed source cannot export abstracts; token scopes alone do not grant abstract-management permission.</p>
+        </article>
+        <p class="small">In Indico, confirm reviewer/track assignments, deadlines, the rubric, vote/proposal policy and conflict-reporting guidance.</p>
       </div><footer class="footer"><span>IDF · Abstract manager</span><span>3</span></footer>
       <aside class="notes">Sources: SetupWizard.svelte; frontend/src/utils/setupWizard.js; backend/appmode/mode.go; backend/services/abstract_srv.go. Registration access is unrelated to abstract management. Exporting does not assign reviewer roles or tracks.</aside>
     </div></div></div>
@@ -161,7 +163,7 @@
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Manager · JFIC live source</p><h2>The manager uses Live Indico API</h2>
         <div class="screenshot-layout">
-          <div class="screenshot-copy"><p><b>JFIC</b> is the active manager source. It uses <b>Live Indico API</b> for event 37.</p><p>The manager’s token has abstract-management access on the event.</p><p>Keep this source’s abstracts-file route off when preparing an export.</p><p class="small">Reviewers use JFIC-Review with their own token. The two sources serve different roles.</p></div>
+          <div class="screenshot-copy"><p><b>JFIC</b> is the test site: <b>JACoW Fake International Conference</b>. This manager source uses <b>Live Indico API</b> for event 37.</p><p>The manager’s token has abstract-management access on the event.</p><p>Keep this source’s abstracts-file route off when preparing an export.</p><p class="small">Reviewers use JFIC-Review with their own token. The two sources serve different roles.</p></div>
           <figure class="screenshot-figure">
             <a class="shot-link" href="../screenshots/07-manager-source-settings_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC: the manager’s live API source and Indico connection"><img src="../screenshots/07-manager-source-settings_p.jpg" alt="JFIC: the manager’s live API source and Indico connection" decoding="async"></a>
             <figcaption>JFIC: the manager’s live API source and Indico connection</figcaption>
@@ -179,7 +181,7 @@
           <tr><td><b>Checked: removed</b></td><td>Score, Judge, Judgment comment, Judgment date/time, Submitter, Reviews, Comments, Modified-by person, Files.</td></tr>
           <tr><td><b>Unchecked: retained</b></td><td>Custom fields. Inspect these for sensitive information before distribution.</td></tr>
           <tr><td><b>Still needs review</b></td><td>Author information and identifying content in titles or abstract text. Default redaction does not guarantee anonymous abstracts.</td></tr>
-        </tbody></table><p class="callout warm">Review Mode hides other reviewers’ reviews on screen. Redaction controls what the shared file actually contains. Confirm the export settings before sharing.</p>
+        </tbody></table>
       </div><footer class="footer"><span>IDF · Abstract manager</span><span>5</span></footer>
       <aside class="notes">Sources: DataExport.svelte ABSTRACT_REDACTION_FIELDS; backend/redaction/redaction.go DefaultConfig and rawFieldsToRedact. Default checks every abstract redaction field except Custom fields. The backend deletes the flagged keys, not arbitrary identifying text or all author/contact fields. Redaction settings save immediately. Reading Mode is not an exhaustive check of every stored hidden field.</aside>
     </div></div></div>
@@ -199,7 +201,7 @@
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Manager · Export settings</p><h2>Redaction, proposals and the priority cap</h2>
         <div class="screenshot-layout">
-          <div class="screenshot-copy"><p>Open <b>Settings › Import / Export › Export Abstracts Data</b>. Checked redaction boxes remove those fields.</p><p>In this example, <b>Change tracks</b> and <b>Merge</b> are enabled. <b>Mark as duplicate</b> is off.</p><p><b>Priority votes per track</b> is <b>25</b> for this distribution. Choose <b>Export Abstracts</b> after checking the settings.</p><p class="small">The configuration-backup Export button above creates a different artifact (.idfc).</p></div>
+          <div class="screenshot-copy"><p>Open <b>Settings › Import / Export › Export Abstracts Data</b>. Checked redaction boxes remove those fields.</p><p>In this example, <b>Change tracks</b> and <b>Merge</b> are enabled. <b>Mark as duplicate</b> is off.</p><p><b>Priority votes per track</b> is <b>25</b> for this distribution. Choose <b>Export Abstracts</b> after checking the settings.</p><p class="small callout warm">The configuration-backup Export button above creates a different artifact (.idfc).</p></div>
           <figure class="screenshot-figure">
             <a class="shot-link" href="../screenshots/08-manager-export-settings_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC: actual abstract export controls in IDF v3.1.0"><img src="../screenshots/08-manager-export-settings_p.jpg" alt="JFIC: actual abstract export controls in IDF v3.1.0" decoding="async"></a>
             <figcaption>JFIC: actual abstract export controls in IDF v3.1.0</figcaption>
@@ -238,12 +240,12 @@
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Distribution message</p><h2>A handoff reviewers can act on</h2>
         <div class="email">
-          <p>Install <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.0" target="_blank" rel="noopener">IDF v3.1.0</a> and save the attached <b>[source]-abstracts-[date].idfa</b> locally.</p>
+          <p>Install <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.1" target="_blank" rel="noopener">IDF v3.1.1</a> (and later versions) and save the attached <b>[source]-abstracts-[date].idfa</b> locally.</p>
           <p>In Get started, choose <b>Open an abstracts file</b>, then add <b>your own Indico token</b> with the scopes in the <a href="../#4">reviewer guide</a>. Check your event and account, then Save &amp; open. Open the <b>Abstract</b> tab › <b>My Reviews</b>.</p>
           <p>When the file opens, IDF should read: <b>[N] abstracts from event [ID] ([event title]) on [server], exported [date]</b>.</p>
           <p><b>Priority votes per track:</b> [N], shared by First and Second, per reviewer per track<br><b>Additional review proposals:</b> Change tracks [on/off] · Mark as duplicate [on/off] · Merge [on/off]</p>
           <p>Your tracks and queue load from Indico with your token. Submit reviews while online. Saved reviews go directly to Indico.</p>
-        </div><p class="small">Copy the bracketed values from IDF: the suggested export filename, the file line shown under <b>Abstracts file</b>, and the <b>Export Abstracts Data</b> settings. Keep your manager token and <b>.idfc</b> configuration backups private.</p>
+        </div><p class="small">Copy the bracketed values from IDF: the suggested export filename, the file line shown under <b>Abstracts file</b>, and the <b>Export Abstracts Data</b> settings. <em>Keep your manager token and <b>.idfc</b> configuration backups private.</em></p>
       </div><footer class="footer"><span>IDF · Abstract manager · Suggested message template</span><span>10</span></footer>
       <aside class="notes">Suggested communication template, not an actual sent message. Every bracketed value is shown or set in IDF v3.1.0: the filename from exportFileName (backend/services/file_dialogs.go), the file line from describeSource (frontend/src/utils/abstractsFileCheck.js) via AbstractsFileStatus.svelte, and the cap (1–1000, default 10) and the three proposal switches from DataExport.svelte. IDF does not hold the following, so add them from your own event process if needed: review deadline, assessment guidance or rubric, each reviewer's track assignments (IDF reads them from Indico per reviewer), and a support contact. A .idfc configuration backup is a different file and may include selected token secrets. Each reviewer supplies their own token.</aside>
     </div></div></div>
