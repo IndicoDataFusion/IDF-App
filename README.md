@@ -200,6 +200,9 @@ filter. IDF never changes Indico on its own: use **Mark as paid** to record
 the payment, after checking the amounts in the confirmation. Refreshing
 the Registrations page also re-reads Cvent.
 
+See the [registration and Cvent data management slides](https://indicodatafusion.github.io/IDF-App/slides/cvent-sync/)
+for a walkthrough.
+
 ### Browse and organise the programme
 
 Use **Abstracts** and **Contributions** to move between table and card
