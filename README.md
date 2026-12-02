@@ -248,8 +248,8 @@ shows progress and votes used per track. Unsaved edits stay as local
 drafts until saved or cancelled; **Next after save** advances after a
 successful save. Press **?** in the dedicated review window for shortcuts.
 
-See the [reviewer slides](docs/slides/review-mode/index.html) and
-[abstract manager slides](docs/slides/review-mode/manager/index.html)
+See the [reviewer slides](https://indicodatafusion.github.io/IDF-App/slides/review-mode/) and
+[abstract manager slides](https://indicodatafusion.github.io/IDF-App/slides/review-mode/manager/)
 for walkthroughs.
 
 ### Work from an abstracts export
@@ -399,8 +399,7 @@ api-tokens:
 ```
 
 `abstracts_file` switches abstract loading to the named `.idfa` or legacy
-JSON file. It can be used without `api_token_name` for browsing only. See
-[config/sample.yml](https://github.com/IndicoDataFusion/IDF/blob/3.1.0/config/sample.yml) for a fuller example.
+JSON file. It can be used without `api_token_name` for browsing only.
 
 ## Troubleshooting
 
