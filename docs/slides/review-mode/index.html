@@ -125,7 +125,7 @@
   <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 21">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide dark cover">
       <div class="content">
-        <p class="eyebrow">IndicoDataFusion · User Guide · v3.1.0</p>
+        <p class="eyebrow">IndicoDataFusion · User Guide · v3.1.0+</p>
         <h1>Abstract reviewing<br>with IDF</h1>
         <p class="lead">Getting started in Review Mode<br>Reviewing your assigned abstracts on Indico</p>
       </div>
@@ -151,7 +151,7 @@
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Setup · Before you start</p><h2>What a reviewer needs</h2>
         <div class="columns three">
-          <article class="panel"><p class="step">1 · IDF</p><h3>Install v3.1.0</h3><p>Download the package for Windows, macOS or Linux from the <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.0" target="_blank" rel="noopener">IDF release page</a>.</p><p>Reviewers need v3.1.0 to open the packed <code>.idfa</code> format.</p></article>
+          <article class="panel"><p class="step">1 · IDF</p><h3>Install v3.1.0+</h3><p>Download the package for Windows, macOS or Linux from the <a href="https://github.com/IndicoDataFusion/IDF-App/releases/latest" target="_blank" rel="noopener">IDF release page</a>.</p><p>Reviewers need v3.1.0+ to open the packed <code>.idfa</code> format.</p></article>
           <article class="panel"><p class="step">2 · Organizer’s pack</p><h3>Save the abstracts</h3><p>Keep the supplied <code>.idfa</code> file in a stable local folder.</p><p>Have the event address, deadline and assessment guidance ready.</p></article>
           <article class="panel"><p class="step">3 · Indico</p><h3>Use your account</h3><p>The organizer must assign your Indico account as a reviewer for the event’s tracks.</p><p>Create your own API token on that same Indico server.</p></article>
         </div><p class="callout warm">A token’s scopes do not grant a reviewer role. The event’s reviewer assignments must also be correct.</p>
@@ -169,7 +169,7 @@
           <tr><td><b>Everything (only GET)</b></td><td>Load abstracts and review assignments.</td></tr>
           <tr><td><b>Everything (all methods)</b></td><td><b>Submit and update reviews.</b> Reviewers who will save reviews need this scope.</td></tr>
         </tbody></table>
-        <p class="small">Indico shows a new token only once. IDF stores its secret in the OS keyring. The Event registrants scope is for organizers who manage registrations.</p>
+        <p class="small">Indico shows a new token only once. IDF stores its secret in the OS keyring.</p>
       </div><footer class="footer"><span>IDF · Review Mode</span><span>4</span></footer>
       <aside class="notes">Source: frontend/src/utils/setupWizard.js TOKEN_SCOPES; frontend/src/components/setup/TokenHelp.svelte. Scope IDs: read:user, read:legacy_api, read:everything, full:everything. The general wizard calls all-methods optional because it supports reading, but reviewing users need it for saves. Unlike the older Cvent deck, this walkthrough does not ask reviewers for the registration scope.</aside>
     </div></div></div>
@@ -206,7 +206,6 @@
         <table><colgroup><col style="width:24%"><col style="width:43%"><col></colgroup><thead><tr><th>IDF shows</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
           <tr><td><b>Review Mode</b></td><td>A file supplies abstracts and a token is set that Indico has not refused for reviewing. Offline, IDF stays in Review Mode until it can check.</td><td>Wait for personal reviews to load, then open My Reviews.</td></tr>
           <tr><td><b>Reading Mode</b></td><td>No usable token, no reviewer rights, or a mismatched event.</td><td>Read the notice. Add or update the token, or check the source and role.</td></tr>
-          <tr><td><b>Read-only token</b></td><td>Personal reviews may load, but submitting is disabled.</td><td>Use a token with Everything (all methods).</td></tr>
         </tbody></table><p class="callout">The profile card’s <b>Check again</b> asks Indico to recheck access. Review Mode alone does not prove the token can write.</p>
       </div><footer class="footer"><span>IDF · Review Mode</span><span>7</span></footer>
       <aside class="notes">Sources: backend/appmode/mode.go; TokenAccessSummary.svelte; CHANGELOG.md. A token can remain in Review Mode while CanWrite is denied. Submit capability may only become known after a save attempt. The app hides Contributions and Registrations in Review/Reading modes.</aside>
