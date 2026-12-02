@@ -59,8 +59,7 @@ then follow the normal installer flow for your operating system.
   remove the quarantine attribute using the command shown in the release
   notes, then run the package again.
 - **Linux:** Choose `gtk4` for GTK 4.10 or newer and WebKitGTK 6.0
-  (such as Ubuntu 24.04 or Debian 13), or `gtk3` for GTK3 and
-  WebKit2GTK 4.1 (such as Ubuntu 22.04 or Debian 12). Both require
+  (such as Ubuntu 24.04 or Debian 13), requires
   glibc 2.34 or newer. Make an AppImage executable before opening it.
   Binary tarballs use system libraries; install the GTK and WebKitGTK
   packages required by your chosen build.
