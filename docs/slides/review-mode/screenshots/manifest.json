@@ -11,7 +11,7 @@
     {
       "file": "06-reviewer-setup-wizard_p.jpg",
       "source": "JFIC-Review",
-      "caption": "JFIC-Review: the v3.1.0 Get started choices, including Open an abstracts file",
+      "caption": "JFIC-Review: the Get started choices, including Open an abstracts file",
       "sha256": "3e47754f5b8c517b3e3af3db048abfde96e58b1645689e6ca317fdc9e7a70b9b",
       "maximized": false,
       "window_logical_size": [
@@ -95,7 +95,7 @@
     {
       "file": "08-manager-export-settings_p.jpg",
       "source": "JFIC",
-      "caption": "JFIC: actual abstract export controls in IDF v3.1.0",
+      "caption": "JFIC: actual abstract export controls in IDF",
       "sha256": "a45042a43c5a2aff11dca83d1e98069027cbe20379adb9d362ab12304bdbd337",
       "maximized": false,
       "window_logical_size": [
