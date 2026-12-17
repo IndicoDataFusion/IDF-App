@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IDF v3.1.2 review-mode walkthrough for abstract reviewers: setup, the review workspace, priority votes and troubleshooting.">
+  <meta name="description" content="IDF v3.1.7 review-mode walkthrough for abstract reviewers: setup, the review workspace, priority votes and troubleshooting.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <title>IDF Review Mode — Reviewer Guide</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
@@ -121,8 +121,8 @@
   </style>
 </head>
 <body>
-<main aria-label="IDF v3.1.2 review-mode presentation">
-  <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 21">
+<main aria-label="IDF v3.1.7 review-mode presentation">
+  <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide dark cover">
       <div class="content">
         <p class="eyebrow">IndicoDataFusion · User Guide · v3.1.0+</p>
@@ -130,10 +130,10 @@
         <p class="lead">Getting started in Review Mode<br>Reviewing your assigned abstracts on Indico</p>
       </div>
       <footer class="footer"><span>For abstract reviewers · Preparing the file? See the <a href="manager/">abstract manager guide</a></span><span>1</span></footer>
-      <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, AbstractReviewForm.svelte, ReviewWorkspace.svelte and DataExport.svelte. Visual reference: docs/slides/cvent-sync/index.html. Workflows reviewed against the v3.1.2 changes (tag 3.1.2, commit 1dd77cd). Screenshots show the native IDF v3.1.0 UI, using JFIC-Review for reviewer access. The manager steps are in manager/index.html. See screenshots/README.md for capture provenance.</aside>
+      <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, AbstractReviewForm.svelte, ReviewWorkspace.svelte and DataExport.svelte. Visual reference: docs/slides/cvent-sync/index.html. Workflows reviewed against the v3.1.2 changes (tag 3.1.2, commit 1dd77cd), the v3.1.4 review dialog and the CHANGELOG.md entries through 3.1.7. Screenshots show the native IDF v3.1.0 UI, using JFIC-Review for reviewer access. The manager steps are in manager/index.html. See screenshots/README.md for capture provenance.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 21">
+  <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content">
         <p class="eyebrow">How Review Mode works</p><h2>A local file with live reviewing on Indico</h2>
@@ -147,11 +147,11 @@
       <aside class="notes">Sources at tag 3.1.0: backend/appmode/mode.go; backend/data/review_visibility.go; README.md. File content is a snapshot. Personal assignments and reviews load through the active token. Offline drafts do not automatically submit later.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 21">
+  <section class="deck-slide" id="3" aria-roledescription="slide" aria-label="Slide 3 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Setup · Before you start</p><h2>What a reviewer needs</h2>
         <div class="columns three">
-          <article class="panel"><p class="step">1 · IDF</p><h3>Install v3.1.2 or later</h3><p>Download the package for Windows, macOS or Linux from the <a href="https://github.com/IndicoDataFusion/IDF-App/releases/latest" target="_blank" rel="noopener">IDF release page</a>.</p><p>Reviewers need an up-to-date IDF to open the packed <code>.idfa</code> format.</p></article>
+          <article class="panel"><p class="step">1 · IDF</p><h3>Install v3.1.7 or later</h3><p>Download the package for Windows, macOS or Linux from the <a href="https://github.com/IndicoDataFusion/IDF-App/releases/latest" target="_blank" rel="noopener">IDF release page</a>.</p><p>Reviewers need an up-to-date IDF to open the packed <code>.idfa</code> format.</p></article>
           <article class="panel"><p class="step">2 · Organizer’s pack</p><h3>Save the abstracts</h3><p>Keep the supplied <code>.idfa</code> file in a stable local folder.</p><p>Have the event address, deadline and assessment guidance ready.</p></article>
           <article class="panel"><p class="step">3 · Indico</p><h3>Use your account</h3><p>The organizer must assign your Indico account as a reviewer for the event’s tracks.</p><p>Create your own API token on that same Indico server.</p></article>
         </div><p class="callout warm">A token’s scopes do not grant a reviewer role. The event’s reviewer assignments must also be correct.</p>
@@ -159,7 +159,7 @@
       <aside class="notes">Sources: README.md; CHANGELOG.md 3.1.0; frontend/src/utils/setupWizard.js. Follow the release’s platform installation notes if the OS blocks opening the package. Each reviewer uses their own personal token, never the manager’s token.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="4" aria-roledescription="slide" aria-label="Slide 4 of 21">
+  <section class="deck-slide" id="4" aria-roledescription="slide" aria-label="Slide 4 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Setup · Personal API token</p><h2>The token scopes for reviewing</h2>
         <p>In Indico: <b>My profile › API tokens › Create new token</b>. Name it, select these scopes and copy the token when Indico shows it.</p>
@@ -174,7 +174,7 @@
       <aside class="notes">Source: frontend/src/utils/setupWizard.js TOKEN_SCOPES; frontend/src/components/setup/TokenHelp.svelte. Scope IDs: read:user, read:legacy_api, read:everything, full:everything. The general wizard calls all-methods optional because it supports reading, but reviewing users need it for saves. Unlike the older Cvent deck, this walkthrough does not ask reviewers for the registration scope.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="5" data-screenshot-slide="06-reviewer-setup-wizard_p.jpg" aria-roledescription="slide" aria-label="Slide 5 of 21">
+  <section class="deck-slide" id="5" data-screenshot-slide="06-reviewer-setup-wizard_p.jpg" aria-roledescription="slide" aria-label="Slide 5 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Setup · First launch</p><h2>The Setup Wizard’s reviewer route</h2>
         <div class="screenshot-layout">
@@ -188,7 +188,7 @@
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="6" aria-roledescription="slide" aria-label="Slide 6 of 21">
+  <section class="deck-slide" id="6" aria-roledescription="slide" aria-label="Slide 6 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Setup · Open an abstracts file</p><h2>The reviewer’s first launch</h2>
         <div class="columns">
@@ -199,7 +199,7 @@
       <aside class="notes">Sources: SetupWizard.svelte; DataSourceEditor.svelte; CHANGELOG.md. If the check is not current, the final button reads Check &amp; save. Reading without a token is supported, but submitting reviewers must choose a token. A source whose server or event differs from the file refuses that file when saving settings.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="7" aria-roledescription="slide" aria-label="Slide 7 of 21">
+  <section class="deck-slide" id="7" aria-roledescription="slide" aria-label="Slide 7 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Setup · Identity and access</p><h2>The right account, event and mode</h2>
         <p>Check the source switcher’s server and event ID. Click your profile picture in the title bar to see the token’s account and event access.</p>
@@ -211,11 +211,11 @@
       <aside class="notes">Sources: backend/appmode/mode.go; TokenAccessSummary.svelte; CHANGELOG.md. A token can remain in Review Mode while CanWrite is denied. Submit capability may only become known after a save attempt. The app hides Contributions and Registrations in Review/Reading modes.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="8" data-screenshot-slide="01-reviewer-abstracts_p.jpg" aria-roledescription="slide" aria-label="Slide 8 of 21">
+  <section class="deck-slide" id="8" data-screenshot-slide="01-reviewer-abstracts_p.jpg" aria-roledescription="slide" aria-label="Slide 8 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Review Mode · Main window</p><h2>The abstract list in Review Mode</h2>
         <div class="screenshot-layout">
-          <div class="screenshot-copy"><p>The source switcher identifies <b>JFIC-Review</b> and event 37. The status bar shows <b>Review Mode</b> and the IDF version.</p><p>Use <b>My Reviews</b> at the right of the Abstracts toolbar to open your workspace.</p><p>Your review controls appear in the <b>My Review</b> column.</p></div>
+          <div class="screenshot-copy"><p>The source switcher identifies <b>JFIC-Review</b> and event 37. The status bar shows <b>Review Mode</b> and the IDF version.</p><p>Use <b>My Reviews</b> at the right of the Abstracts toolbar to open your review workspace.</p><p>Use <b>Submit Review</b> or <b>Update Review</b> in the <b>My Review</b> column to review that abstract in a dialog.</p></div>
           <figure class="screenshot-figure">
             <a class="shot-link" href="screenshots/01-reviewer-abstracts_p.jpg" title="Click to enlarge" aria-label="Enlarge screenshot: JFIC-Review: the abstract list after live personal reviews finish loading"><img src="screenshots/01-reviewer-abstracts_p.jpg" alt="JFIC-Review: the abstract list after live personal reviews finish loading" decoding="async"></a>
             <figcaption>JFIC-Review: the abstract list after live personal reviews finish loading</figcaption>
@@ -225,10 +225,22 @@
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="9" aria-roledescription="slide" aria-label="Slide 9 of 21">
+  <section class="deck-slide" id="9" aria-roledescription="slide" aria-label="Slide 9 of 22">
+    <div class="deck-fit"><div class="deck-scaler"><div class="slide">
+      <div class="content"><p class="eyebrow">Review Mode · Where to review</p><h2>One abstract in a dialog, or your whole queue</h2>
+        <div class="columns">
+          <article class="panel"><p class="step">Review dialog · One abstract</p><h3>Submit Review / Update Review</h3><p>Click the button in the table’s <b>My Review</b> column, on a card in the card view, or in an abstract’s details.</p><p>A review dialog opens in the main window. It closes after a successful save.</p></article>
+          <article class="panel"><p class="step">Review workspace · Your queue</p><h3>My Reviews</h3><p>Click the <b>My Reviews</b> icon at the right of the Abstracts toolbar.</p><p>A separate window opens with your assigned queue beside the form, plus <b>Metrics</b>, local drafts and keyboard shortcuts.</p></article>
+        </div><p class="callout warm"><b>The review dialog does not keep drafts.</b> Cancel, the close button and Esc discard unsaved edits. To leave a review unfinished and return later, use My Reviews.</p>
+        <p class="small">Both use the same review form and save to Indico. Before v3.1.4, these buttons open the workspace instead.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>9</span></footer>
+      <aside class="notes">Sources at tag 3.1.7: CHANGELOG.md 3.1.4; AbstractReviewFormDialog.svelte; AbstractTableView.svelte; AbstractCardView.svelte; AbstractDetailsDialog.svelte; AbstractPage.svelte. The dialog follows updates from Indico while open, keeps unsaved edits during those updates, and does not close on a click beside it. Its edits are held only while it is open. If the save succeeds but the abstract cannot be re-read, the dialog stays open with a warning to refresh manually. If the workspace window cannot open, the workspace docks in the main window.</aside>
+    </div></div></div>
+  </section>
+  <section class="deck-slide" id="10" aria-roledescription="slide" aria-label="Slide 10 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Review workspace · Your queue</p><h2>My Reviews gathers your assigned abstracts</h2>
-        <p>Open the <b>Abstract</b> tab and click the <b>My Reviews</b> icon at the right of the toolbar, or click an abstract’s <b>Review</b> button. Use the track filter and <b>All / To do / Done</b> to focus the queue.</p>
+        <p>Open the <b>Abstract</b> tab and click the <b>My Reviews</b> icon at the right of the toolbar. Use the track filter and <b>All / To do / Done</b> to focus the queue.</p>
         <table class="compact"><colgroup><col style="width:28%"><col></colgroup><thead><tr><th>Queue label</th><th>Meaning</th></tr></thead><tbody>
           <tr><td><b>To do</b></td><td>Assigned and open, with no saved personal review yet.</td></tr>
           <tr><td><b>First / Second</b></td><td>Your saved review carries that priority vote.</td></tr>
@@ -236,11 +248,11 @@
           <tr><td><b>Closed</b></td><td>Reviewing is unavailable: the abstract is no longer Submitted, or this token cannot submit reviews.</td></tr>
           <tr><td><b>Draft dot</b></td><td>Local edits remain unsaved. They have not reached Indico.</td></tr>
         </tbody></table><p class="small">The read button opens the full abstract card. Drag the queue edge to resize it. Follow main window keeps both windows on the selected abstract.</p>
-      </div><footer class="footer"><span>IDF · Review Mode</span><span>9</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>10</span></footer>
       <aside class="notes">Sources: ReviewQueue.svelte; ReviewWorkspace.svelte; AbstractPage.svelte. The queue is based on the user’s review-track assignments. The file can contain abstracts outside those assignments. Only abstracts still in the Submitted state can be reviewed; accepted, rejected, merged, duplicate or withdrawn abstracts cannot. The dedicated window has a docked fallback if it cannot open.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="10" data-screenshot-slide="02-review-workspace_p.jpg" aria-roledescription="slide" aria-label="Slide 10 of 21">
+  <section class="deck-slide" id="11" data-screenshot-slide="02-review-workspace_p.jpg" aria-roledescription="slide" aria-label="Slide 11 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Review workspace · Queue and form</p><h2>Your queue beside the review form</h2>
         <div class="screenshot-layout">
@@ -250,11 +262,11 @@
             <figcaption>JFIC-Review: My Reviews, the queue, priority choices and Submit button</figcaption>
           </figure>
         </div>
-      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>10</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>11</span></footer>
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="11" data-screenshot-slide="03-workspace-read-card_p.jpg" aria-roledescription="slide" aria-label="Slide 11 of 21">
+  <section class="deck-slide" id="12" data-screenshot-slide="03-workspace-read-card_p.jpg" aria-roledescription="slide" aria-label="Slide 12 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Review workspace · Reading</p><h2>The full abstract without leaving the queue</h2>
         <div class="screenshot-layout">
@@ -264,26 +276,26 @@
             <figcaption>JFIC-Review: an abstract card and the Review this abstract control</figcaption>
           </figure>
         </div>
-      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>11</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>12</span></footer>
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="12" aria-roledescription="slide" aria-label="Slide 12 of 21">
+  <section class="deck-slide" id="13" aria-roledescription="slide" aria-label="Slide 13 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide dark">
       <div class="content"><p class="eyebrow">The review routine</p><h2>Six steps for each abstract</h2>
         <div class="routine">
-          <article class="panel"><h3>1 · Read</h3><p>Open the full abstract card from the queue. Use the event’s assessment guidance.</p></article>
+          <article class="panel"><h3>1 · Read</h3><p>Open the abstract’s details from the list, or its full card from the queue. Use the event’s assessment guidance.</p></article>
           <article class="panel"><h3>2 · Select the track</h3><p>Choose the applicable review track when more than one is available.</p></article>
           <article class="panel"><h3>3 · Set priority</h3><p>Choose Neither, First or Second where the event supplies those choices. Check votes left.</p></article>
           <article class="panel"><h3>4 · Propose an action</h3><p>Choose an available action and any required type, destination tracks or related abstract.</p></article>
           <article class="panel"><h3>5 · Comment and submit</h3><p>Explain your recommendation as requested by the organizer. Choose Submit.</p></article>
-          <article class="panel"><h3>6 · Verify</h3><p>Wait for the saved message and queue update. Reopen the review to confirm it.</p></article>
-        </div><p class="small">Next to review finds the next unreviewed abstract. Next after save advances only after a successful save.</p>
-      </div><footer class="footer"><span>IDF · Review Mode</span><span>12</span></footer>
+          <article class="panel"><h3>6 · Verify</h3><p>In My Reviews, wait for the saved message. The review dialog closes once saved. Reopen the review to confirm it.</p></article>
+        </div><p class="small">In My Reviews, Next to review finds the next unreviewed abstract. Next after save advances only after a successful save.</p>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>13</span></footer>
       <aside class="notes">Sources: AbstractReviewForm.svelte; ReviewWorkspace.svelte. Exact button labels: Submit for a new review, Update for an existing review. Comment is optional in the UI, but the organizer may require a rationale. Do not submit practice recommendations to a live event unless intended.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="13" aria-roledescription="slide" aria-label="Slide 13 of 21">
+  <section class="deck-slide" id="14" aria-roledescription="slide" aria-label="Slide 14 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Review form · The recommendation</p><h2>What goes into a review</h2>
         <table><colgroup><col style="width:29%"><col></colgroup><thead><tr><th>Field</th><th>Reviewer action</th></tr></thead><tbody>
@@ -293,11 +305,11 @@
           <tr><td><b>Proposed Type</b></td><td>For Accept, optionally choose a contribution type. — None — is allowed.</td></tr>
           <tr><td><b>Comment</b></td><td>Write the rationale the organizer expects. The field is optional in IDF.</td></tr>
         </tbody></table><p class="callout warm">Your proposed action is a recommendation. The abstract manager makes the final decision.</p>
-      </div><footer class="footer"><span>IDF · Review Mode</span><span>13</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>14</span></footer>
       <aside class="notes">Source: AbstractReviewForm.svelte. v3.1.0 only saves the First/Second priority questions; earlier instructions to fill arbitrary event review questions do not apply. Live Indico form choices drive available types/actions/targets.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="14" aria-roledescription="slide" aria-label="Slide 14 of 21">
+  <section class="deck-slide" id="15" aria-roledescription="slide" aria-label="Slide 15 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Priority · Votes per track</p><h2>First and Second share one cap</h2>
         <div class="columns three">
@@ -305,11 +317,11 @@
           <article class="panel"><p class="step">Example · Cap of 10</p><p class="number">6 + 4 = 10</p><h3>The track is full</h3><p>Six First votes and four Second votes use the combined cap of ten.</p></article>
           <article class="panel"><p class="step">At the cap</p><h3>Free a vote to add one</h3><p>Change another saved review on that track to Neither before giving a new priority vote.</p><p>You can switch an existing vote between First and Second at the cap.</p></article>
         </div><p class="callout">The manager sets the cap in the <code>.idfa</code> file. The default is 10 per reviewer per track. You can review more abstracts using Neither.</p>
-      </div><footer class="footer"><span>IDF · Review Mode · Example shown; use your event’s displayed cap</span><span>14</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · Example shown; use your event’s displayed cap</span><span>15</span></footer>
       <aside class="notes">Sources: AbstractReviewForm.svelte; backend/data/review_policy.go; CHANGELOG.md. The example is illustrative. Each reviewer has a separate cap on each track. Votes already saved on Indico affect the count. Plain JSON files do not supply a trusted cap; IDF applies the default.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="15" aria-roledescription="slide" aria-label="Slide 15 of 21">
+  <section class="deck-slide" id="16" aria-roledescription="slide" aria-label="Slide 16 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Proposals · When enabled</p><h2>Additional actions use Indico’s choices</h2>
         <table><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>Proposed action</th><th>What you must select</th></tr></thead><tbody>
@@ -319,23 +331,23 @@
         </tbody></table>
         <p class="callout">When you review from an abstracts file, the manager must enable each proposal in the .idfa export. Indico must also offer it for your review.</p>
         <p>If a choice is disabled, read its reason. <b>Reload review choices</b> refreshes the live options. These proposals leave the administrative decision to the manager.</p>
-      </div><footer class="footer"><span>IDF · Review Mode</span><span>15</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>16</span></footer>
       <aside class="notes">Sources: AbstractReviewForm.svelte; backend/services/review_options.go; backend/data/review_actions.go. Restrictions are enforced on save. Related target choices come from Indico’s accessible targets, not arbitrary local-file rows. A saved target can become unavailable and must be replaced with a currently eligible option.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="16" aria-roledescription="slide" aria-label="Slide 16 of 21">
+  <section class="deck-slide" id="17" aria-roledescription="slide" aria-label="Slide 17 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Saving · Updating · Local work</p><h2>Saved reviews, drafts and private notes</h2>
         <div class="columns three">
-          <article class="panel"><p class="step">Saved in Indico</p><h3>Submit or Update</h3><p>Wait for <b>Saved review for #…</b> and the queue status to change.</p><p>To revise your own review, reopen the same abstract and track, edit it and choose <b>Update</b>.</p></article>
-          <article class="panel"><p class="step">Local draft</p><h3>Still unsaved</h3><p>A dot beside the abstract marks edits that IDF keeps locally.</p><p>The draft stays until you save or cancel. A draft does not submit the review to Indico.</p></article>
+          <article class="panel"><p class="step">Saved in Indico</p><h3>Submit or Update</h3><p>My Reviews shows <b>Saved review for #…</b> and updates the queue. The review dialog closes.</p><p>To revise your own review, reopen the same abstract and track, edit it and choose <b>Update</b>.</p></article>
+          <article class="panel"><p class="step">Local draft</p><h3>Only in My Reviews</h3><p>A dot in the queue marks unsaved edits that IDF keeps locally until you save or cancel. They have not reached Indico.</p><p>The review dialog keeps no draft: closing it discards unsaved edits.</p></article>
           <article class="panel"><p class="step">Private metadata</p><h3>Stars, tags and notes</h3><p>Use these to organize your own work on this computer.</p><p>Put the rationale for the submitted recommendation in the review’s <b>Comment</b> field.</p></article>
         </div><p class="callout">While IDF loads your reviews or abstracts from Indico, Submit and Update are disabled. Your edits stay in the form; save once loading finishes. After a connection error, check the existing review before retrying.</p>
-      </div><footer class="footer"><span>IDF · Review Mode</span><span>16</span></footer>
-      <aside class="notes">Sources: ReviewWorkspace.svelte; AbstractReviewForm.svelte; frontend/src/lib/reviewWorkspaceStore.js; README.md. Drafts and position persist per source. Cancel discards edits. Local metadata uses SQLite and is separate from review comments. Reopen if another window has already updated a review on the same track.</aside>
+      </div><footer class="footer"><span>IDF · Review Mode</span><span>17</span></footer>
+      <aside class="notes">Sources: ReviewWorkspace.svelte; AbstractReviewForm.svelte; frontend/src/lib/reviewWorkspaceStore.js; README.md. Workspace drafts and position persist per source; the review dialog’s edits last only while it is open. Cancel discards edits. Local metadata uses SQLite and is separate from review comments. Reopen if another window has already updated a review on the same track.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="17" aria-roledescription="slide" aria-label="Slide 17 of 21">
+  <section class="deck-slide" id="18" aria-roledescription="slide" aria-label="Slide 18 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Review workspace · Metrics</p><h2>Progress and remaining work</h2>
         <div class="columns">
@@ -343,11 +355,11 @@
           <article class="panel"><h3>Each assigned track</h3><ul><li>Completion and priority votes used.</li><li><b>Near cap / Full / Over cap</b> warnings.</li><li>A track filter to focus the abstract list on the work you want to finish.</li></ul></article>
         </div><p class="callout">Before ending a session, check every assigned track and resolve local drafts. Compare your pace with the organizer’s deadline.</p>
         <p class="small">A finish estimate reflects recent review activity. The organizer’s deadline still applies.</p>
-      </div><footer class="footer"><span>IDF · Review Mode · My Reviews › Metrics</span><span>17</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · My Reviews › Metrics</span><span>18</span></footer>
       <aside class="notes">Sources: ReviewMetrics.svelte; ReviewWorkspace.svelte; CHANGELOG.md. Metrics replaces the old personal-review chart tab and per-track vote table in v3.1.0. It shows the current reviewer’s data. Manager-wide Vote Cap auditing is separate and requires API mode.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="18" data-screenshot-slide="04-reviewer-metrics_p.jpg" aria-roledescription="slide" aria-label="Slide 18 of 21">
+  <section class="deck-slide" id="19" data-screenshot-slide="04-reviewer-metrics_p.jpg" aria-roledescription="slide" aria-label="Slide 19 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Review workspace · Metrics</p><h2>Completion and votes used on each track</h2>
         <div class="screenshot-layout">
@@ -357,11 +369,11 @@
             <figcaption>JFIC-Review: Metrics with the example cap of 25 per track</figcaption>
           </figure>
         </div>
-      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>18</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>19</span></footer>
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="19" aria-roledescription="slide" aria-label="Slide 19 of 21">
+  <section class="deck-slide" id="20" aria-roledescription="slide" aria-label="Slide 20 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Review workspace · Keyboard</p><h2>Shortcuts while reviewing</h2>
         <table class="compact"><colgroup><col style="width:38%"><col></colgroup><thead><tr><th>Key in the review workspace</th><th>Action</th></tr></thead><tbody>
@@ -371,12 +383,12 @@
           <tr><td><kbd>a / r</kbd> / <kbd>c</kbd></td><td>Propose Accept / Reject, or write a comment.</td></tr>
           <tr><td><kbd>Ctrl/⌘ + Enter</kbd></td><td>Save. Add Shift to save and move to the next abstract to review.</td></tr>
           <tr><td><kbd>/</kbd> / <kbd>?</kbd> / <kbd>Esc</kbd></td><td>Track filter / shortcut list / leave a text field or close the card or help.</td></tr>
-        </tbody></table><p class="small">Letter shortcuts pause while you type. These apply to the dedicated review window. Use the visible controls if the workspace docks in the main window.</p>
-      </div><footer class="footer"><span>IDF · Review Mode · These are app shortcuts, not this slide deck’s navigation</span><span>19</span></footer>
+        </tbody></table><p class="small">Letter shortcuts pause while you type. These apply to the dedicated review window, not the review dialog. Use the visible controls if the workspace docks in the main window.</p>
+      </div><footer class="footer"><span>IDF · Review Mode · These are app shortcuts, not this slide deck’s navigation</span><span>20</span></footer>
       <aside class="notes">Source: ReviewWorkspace.svelte SHORTCUTS and key handler. Keyboard shortcut handling is enabled for the dedicated review window. Saving shortcuts apply the same validation and permission checks as the buttons.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="20" data-screenshot-slide="05-workspace-shortcuts_p.jpg" aria-roledescription="slide" aria-label="Slide 20 of 21">
+  <section class="deck-slide" id="21" data-screenshot-slide="05-workspace-shortcuts_p.jpg" aria-roledescription="slide" aria-label="Slide 21 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content screenshot-content"><p class="eyebrow">Review workspace · Shortcut help</p><h2>The shortcut list inside the app</h2>
         <div class="screenshot-layout">
@@ -386,11 +398,11 @@
             <figcaption>JFIC-Review: built-in workspace keyboard shortcuts</figcaption>
           </figure>
         </div>
-      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>20</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · Click the screenshot to enlarge it</span><span>21</span></footer>
       <aside class="notes">Native IDF v3.1.0 screenshot captured on macOS on 30 November 2026. Source: JFIC-Review, JFIC - JACoW Fake International Conference, event 37 on indico.jacow.org. Original screenshot retained. Values are examples from this test event. No reviews were submitted, export policies changed or export files saved during capture.</aside>
     </div></div></div>
   </section>
-  <section class="deck-slide" id="21" aria-roledescription="slide" aria-label="Slide 21 of 21">
+  <section class="deck-slide" id="22" aria-roledescription="slide" aria-label="Slide 22 of 22">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">When something is wrong</p><h2>Reviewer troubleshooting</h2>
         <table class="compact"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>Problem</th><th>What to check</th></tr></thead><tbody>
@@ -402,14 +414,14 @@
           <tr><td><b>.idfa file refused</b></td><td>The file was changed after export and fails its checksum. Ask the manager for a fresh copy.</td></tr>
           <tr><td><b>Network error on save</b></td><td>Restore connectivity, reopen the current review and inspect it before retrying.</td></tr>
         </tbody></table><p class="small">Report the event, abstract number and exact message to your manager. Keep the token secret.</p>
-      </div><footer class="footer"><span>IDF · Review Mode · v3.1.2 · <a href="../../">Documentation</a> / <a href="manager/">Abstract manager guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>21</span></footer>
+      </div><footer class="footer"><span>IDF · Review Mode · v3.1.7 · <a href="../../">Documentation</a> / <a href="manager/">Abstract manager guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>22</span></footer>
       <aside class="notes">Sources: backend/appmode/mode.go; AbstractReviewForm.svelte; ReviewWorkspace.svelte; backend/abstractsfile/abstractsfile.go. Only abstracts still in the Submitted state can be reviewed; accepted, rejected, merged, duplicate or withdrawn abstracts cannot. A changed packed file fails checksum validation. Plain JSON still opens, but its vote-cap policy is ignored and the default applies.</aside>
     </div></div></div>
   </section>
 </main>
 <nav class="deck-toolbar" aria-label="Slide navigation" data-on>
   <button type="button" id="previous" aria-label="Previous slide">‹ Previous</button>
-  <span class="pager" aria-live="polite" aria-atomic="true">1 / 21</span>
+  <span class="pager" aria-live="polite" aria-atomic="true">1 / 22</span>
   <button type="button" id="next" aria-label="Next slide">Next ›</button>
   <button type="button" id="fullscreen" aria-label="Toggle full screen" title="Full screen (F)">Full screen</button>
   <button type="button" id="print" title="Print all slides or save as PDF">Print</button>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IDF v3.1.2 guide for abstract managers: exporting, checking and distributing the reviewer .idfa file and auditing priority votes.">
+  <meta name="description" content="IDF v3.1.7 guide for abstract managers: exporting, checking and distributing the reviewer .idfa file and auditing priority votes.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <title>IDF Review Mode — Abstract Manager Guide</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
@@ -121,7 +121,7 @@
   </style>
 </head>
 <body>
-<main aria-label="IDF v3.1.2 review-mode presentation">
+<main aria-label="IDF v3.1.7 review-mode presentation">
   <section class="deck-slide" id="1" aria-roledescription="slide" aria-label="Slide 1 of 13">
     <div class="deck-fit"><div class="deck-scaler"><div class="slide dark cover">
       <div class="content">
@@ -130,7 +130,7 @@
         <p class="lead">Exporting and distributing the reviewer file<br>Auditing priority votes during review</p>
       </div>
       <footer class="footer"><span>For event staff with abstract-management permission · Reviewers: see the <a href="../">reviewer guide</a></span><span>1</span></footer>
-      <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, DataExport.svelte, backend/services/abstract_srv.go and VoteCapAudit.svelte. Visual reference: docs/slides/cvent-sync/index.html. Workflows reviewed against the v3.1.2 changes (tag 3.1.2, commit 1dd77cd). Screenshots show the native IDF v3.1.0 UI, using JFIC for manager access. The reviewer steps are in ../index.html. See ../screenshots/README.md for capture provenance.</aside>
+      <aside class="notes">Based on ../IDF tag 3.1.0, commit f9c4ec7d4c8e7ac3b59007609bbf816a16d96570, released 30 November 2026. Sources: README.md, CHANGELOG.md, frontend/src/components/SetupWizard.svelte, DataExport.svelte, backend/services/abstract_srv.go and VoteCapAudit.svelte. Visual reference: docs/slides/cvent-sync/index.html. Workflows reviewed against the v3.1.2 changes (tag 3.1.2, commit 1dd77cd) and the CHANGELOG.md entries through 3.1.7. Screenshots show the native IDF v3.1.0 UI, using JFIC for manager access. The reviewer steps are in ../index.html. See ../screenshots/README.md for capture provenance.</aside>
     </div></div></div>
   </section>
   <section class="deck-slide" id="2" aria-roledescription="slide" aria-label="Slide 2 of 13">
@@ -240,7 +240,7 @@
     <div class="deck-fit"><div class="deck-scaler"><div class="slide">
       <div class="content"><p class="eyebrow">Manager · Distribution message</p><h2>A handoff reviewers can act on</h2>
         <div class="email">
-          <p>Install <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.2" target="_blank" rel="noopener">IDF v3.1.2</a> (or later) and save the attached <b>[source]-abstracts-[date].idfa</b> locally.</p>
+          <p>Install <a href="https://github.com/IndicoDataFusion/IDF-App/releases/tag/3.1.7" target="_blank" rel="noopener">IDF v3.1.7</a> (or later) and save the attached <b>[source]-abstracts-[date].idfa</b> locally.</p>
           <p>In Get started, choose <b>Open an abstracts file</b>, then add <b>your own Indico token</b> with the scopes in the <a href="../#4">reviewer guide</a>. Check your event and account, then Save &amp; open. Open the <b>Abstract</b> tab › <b>My Reviews</b>.</p>
           <p>When the file opens, IDF should read: <b>[N] abstracts from event [ID] ([event title]) on [server], exported [date]</b>.</p>
           <p><b>Priority votes per track:</b> [N], shared by First and Second, per reviewer per track<br><b>Additional review proposals:</b> Change tracks [on/off] · Mark as duplicate [on/off] · Merge [on/off]</p>
@@ -284,7 +284,7 @@
           <tr><td><b>The downloaded package will not open</b></td><td>Windows: Properties › Unblock. macOS: remove the quarantine attribute (see the release notes). Linux AppImage: make it executable.</td></tr>
           <tr><td><b>Setup Wizard reports an authentication failure</b></td><td>The token entry exists, its secret is in the keyring, and the account can access the event.</td></tr>
         </tbody></table>
-      </div><footer class="footer"><span>IDF · Abstract manager · v3.1.2 · <a href="../../../">Documentation</a> / <a href="../">Reviewer guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>13</span></footer>
+      </div><footer class="footer"><span>IDF · Abstract manager · v3.1.7 · <a href="../../../">Documentation</a> / <a href="../">Reviewer guide</a> / <a href="https://github.com/IndicoDataFusion/IDF-App/issues" target="_blank" rel="noopener">Report an issue</a></span><span>13</span></footer>
       <aside class="notes">Carried over from the Registration &amp; Cvent deck’s troubleshooting slide. Its Cvent rows (Cvent columns/matching, Ref # question) and its registrations row stay in that deck. Sources: README.md; the IDF release notes.</aside>
     </div></div></div>
   </section>

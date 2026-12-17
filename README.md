@@ -235,20 +235,27 @@ profile picture to check the active account and event access; **Check
 again** rechecks permissions. Offline, Review Mode can persist until
 Indico can be reached; it does not by itself prove write access.
 
+To review one abstract, click **Submit Review** or **Update Review** in
+the abstract table, card view, or abstract details. A review dialog opens
+in the main window (v3.1.4 and later) and closes after a successful save;
+closing it earlier discards unsaved edits.
+
 In **Abstracts → My Reviews**, work through your assigned queue beside
-the review form. Select the track, choose Neither, First, or Second
-priority when offered, propose an action, add a comment, and **Submit**
-or **Update**. IDF saves First/Second priority questions; it does not
-save arbitrary event review questions. Additional actions and targets
-depend on both Indico and the export policy. Saved reviews go directly
-to Indico and require network access.
+the review form in the review workspace. Both use the same form: select
+the track, choose Neither, First, or Second priority when offered, propose
+an action, add a comment, and **Submit** or **Update**. IDF saves
+First/Second priority questions; it does not save arbitrary event review
+questions. Additional actions and targets depend on both Indico and the
+export policy. Saved reviews go directly to Indico and require network
+access.
 
 First and Second share a per-reviewer, per-track vote cap carried by the
 file (default 10). At the cap, an existing vote can move between First
 and Second, but another priority vote cannot be added. **Metrics**
-shows progress and votes used per track. Unsaved edits stay as local
-drafts until saved or cancelled; **Next after save** advances after a
-successful save. Press **?** in the dedicated review window for shortcuts.
+shows progress and votes used per track. In the workspace, unsaved
+edits stay as local drafts until saved or cancelled; **Next after save**
+advances after a successful save. Press **?** in the dedicated review
+window for shortcuts.
 
 See the [reviewer slides](https://indicodatafusion.github.io/IDF-App/slides/review-mode/) and
 [abstract manager slides](https://indicodatafusion.github.io/IDF-App/slides/review-mode/manager/)
